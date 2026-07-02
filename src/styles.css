@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   SAHOR.WORK DESIGN SYSTEM
+   Light background, minimal, editorial portfolio
+   ============================================ */
+
+:root {
+  /* Core palette */
+  --color-bg: #f1f1f1;
+  --color-text: rgb(24, 24, 24);
+  --color-text-muted: rgb(120, 120, 120);
+  --color-text-about: rgb(97, 97, 97);
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-stroke: rgb(194, 194, 194);
+  --color-dark-bg: #000000;
+  --color-dark-text: rgb(255, 255, 255);
+  --color-dark-stroke: rgb(217, 217, 217);
+
+  /* Font families */
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Shadcn overrides - light theme */
+  --background: #f1f1f1;
+  --foreground: #181818;
+  --card: #ffffff;
+  --card-foreground: #181818;
+  --popover: #ffffff;
+  --popover-foreground: #181818;
+  --primary: #181818;
+  --primary-foreground: #f1f1f1;
+  --secondary: #e5e5e5;
+  --secondary-foreground: #181818;
+  --muted: #e5e5e5;
+  --muted-foreground: #787878;
+  --accent: #e5e5e5;
+  --accent-foreground: #181818;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(0, 0, 0, 0.1);
+  --input: rgba(0, 0, 0, 0.1);
+  --ring: #181818;
+  --radius: 0.5rem;
+}
+
+/* ============================================
+   LENIS SMOOTH SCROLLING
+   ============================================ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure {
+  margin: 0;
+}
+
+::selection {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   TEXT STROKE / OUTLINED TEXT
+   ============================================ */
+
+.text-stroke {
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: var(--color-stroke);
+  color: transparent;
+  paint-order: stroke fill;
+}
+
+.text-stroke-dark {
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: var(--color-dark-stroke);
+  color: transparent;
+  paint-order: stroke fill;
+}
+
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
+
+.section-padding {
+  padding-left: 160px;
+  padding-right: 160px;
+}
+
+@media (min-width: 810px) and (max-width: 1199px) {
+  .section-padding {
+    padding-left: 120px;
+    padding-right: 120px;
+  }
+}
+
+@media (max-width: 809px) {
+  .section-padding {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Background column lines */
+.bg-columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-columns .bg-line {
+  width: 1px;
+  height: 100%;
+  background-color: var(--color-border);
+}
+
+.bg-columns.dark .bg-line {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+   TYPOGRAPHY CLASSES
+   ============================================ */
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Hero name styling */
+.hero-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(48px, 10vw, 123px);
+  letter-spacing: -0.08em;
+  line-height: 1;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.hero-name .serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+/* Section heading (Works, Archive, About) */
+.section-heading {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.07em;
+  text-align: center;
+  color: var(--color-text);
+}
+
+/* Large stroke heading (Digital, About, Let's Talk) */
+.stroke-heading {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(80px, 20vw, 280px);
+  letter-spacing: -0.05em;
+  text-align: center;
+  line-height: 0.84;
+}
+
+/* Body text */
+.body-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--color-text-about);
+}
+
+/* Muted label text */
+.label-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   PROJECT CARD STYLES
+   ============================================ */
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.project-card img,
+.project-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover img,
+.project-card:hover video {
+  transform: scale(1.03);
+}
+
+/* Archive cards - grayscale to color on hover */
+.archive-card img,
+.archive-card video {
+  filter: grayscale(1);
+}
+
+.archive-card:hover img,
+.archive-card:hover video {
+  filter: grayscale(0);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  user-select: none;
+}
+
+.nav-link:hover {
+  opacity: 0.6;
+}
+
+.status-badge {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* ============================================
+   FOOTER STYLES
+   ============================================ */
+
+.footer-bar {
+  background-color: #000000;
+  color: #ffffff;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  width: 100%;
+}
+
+.footer-bar a {
+  color: #0099ff;
+  text-decoration: underline;
+}
+
+/* ============================================
+   ARCHIVE SECTION TRANSITION
+   ============================================ */
+
+.archive-circle {
+  position: absolute;
+  width: 434px;
+  height: 434px;
+  border-radius: 50%;
+  background-color: #000000;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* Stagger children animation delays */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* ============================================
+   RESPONSIVE HELPERS
+   ============================================ */
+
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 809px) {
+  .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: block;
+  }
+}
