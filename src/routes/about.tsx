@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { NarrativePulse } from "@/components/compositions/NarrativePulse";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -123,11 +124,19 @@ function AboutPage() {
 					ref={bodyRef}
 					className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl"
 				>
-					<p className="body-text" style={{ fontSize: "16px", lineHeight: 1.6 }}>
-						The Company was founded on a simple realization: most businesses don't just need a prettier website; they need operational leverage.
+					<p
+						className="body-text"
+						style={{ fontSize: "16px", lineHeight: 1.6 }}
+					>
+						The Company was founded on a simple realization: most businesses
+						don't just need a prettier website; they need operational leverage.
 					</p>
-					<p className="body-text" style={{ fontSize: "16px", lineHeight: 1.6 }}>
-						We bridge the gap between design craft and system engineering, creating cohesive platforms that look premium and work autonomously.
+					<p
+						className="body-text"
+						style={{ fontSize: "16px", lineHeight: 1.6 }}
+					>
+						We bridge the gap between design craft and system engineering,
+						creating cohesive platforms that look premium and work autonomously.
 					</p>
 				</div>
 			</header>
@@ -138,11 +147,14 @@ function AboutPage() {
 			/>
 
 			{/* Interactive Loop Component (New Component to resolve text-heaviness) */}
-			<section className="mb-28 p-6 md:p-8 border border-black/[0.05] rounded-xl bg-white/30 backdrop-blur-sm">
+			<section className="mb-24 p-6 md:p-8 border border-black/[0.05] rounded-xl bg-white/30 backdrop-blur-sm">
 				<div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
 					<div>
 						<span className="label-text">Execution Cycle</span>
-						<h2 className="text-xl font-medium mt-1" style={{ fontFamily: "var(--font-heading)" }}>
+						<h2
+							className="text-xl font-medium mt-1"
+							style={{ fontFamily: "var(--font-heading)" }}
+						>
 							The Continuous Loop
 						</h2>
 					</div>
@@ -222,7 +234,11 @@ function AboutPage() {
 								className="font-serif italic text-2xl"
 								style={{ color: "rgba(0,0,0,0.2)" }}
 							>
-								{activeStage === "design" ? "01" : activeStage === "prototype" ? "02" : "03"}
+								{activeStage === "design"
+									? "01"
+									: activeStage === "prototype"
+										? "02"
+										: "03"}
 							</span>
 							{LOOP_STAGE_DETAILS[activeStage].title}
 						</h3>
@@ -231,6 +247,11 @@ function AboutPage() {
 						</p>
 					</div>
 				</div>
+			</section>
+
+			{/* Composed social proof and culture grid composition */}
+			<section className="mb-28">
+				<NarrativePulse />
 			</section>
 
 			<div
@@ -248,9 +269,7 @@ function AboutPage() {
 					className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start"
 				>
 					<div>
-						<h2
-							className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body"
-						>
+						<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body">
 							Belief 01
 						</h2>
 						<h3
@@ -263,7 +282,10 @@ function AboutPage() {
 							Taste is a functional requirement.
 						</h3>
 						<p className="body-text" style={{ lineHeight: 1.7 }}>
-							Your public interface is the digital embodiment of your reputation. When a website utilizes high-end typography, refined color tokens, and deliberate animations, it commands authority and instills trust before a single word of sales copy is read.
+							Your public interface is the digital embodiment of your
+							reputation. When a website utilizes high-end typography, refined
+							color tokens, and deliberate animations, it commands authority and
+							instills trust before a single word of sales copy is read.
 						</p>
 					</div>
 
@@ -289,9 +311,7 @@ function AboutPage() {
 					className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start"
 				>
 					<div className="md:order-2">
-						<h2
-							className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body"
-						>
+						<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body">
 							Belief 02
 						</h2>
 						<h3
@@ -304,7 +324,11 @@ function AboutPage() {
 							Design and engineering must live together.
 						</h3>
 						<p className="body-text" style={{ lineHeight: 1.7 }}>
-							Separating visual design from backend engineering creates broken user journeys. We build our public React components in tight coordination with databases, calendars, and stripe webhook triggers, ensuring every step of the client interaction is seamless and cohesive.
+							Separating visual design from backend engineering creates broken
+							user journeys. We build our public React components in tight
+							coordination with databases, calendars, and stripe webhook
+							triggers, ensuring every step of the client interaction is
+							seamless and cohesive.
 						</p>
 					</div>
 
@@ -330,9 +354,7 @@ function AboutPage() {
 					className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start"
 				>
 					<div>
-						<h2
-							className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body"
-						>
+						<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body">
 							Belief 03
 						</h2>
 						<h3
@@ -345,7 +367,11 @@ function AboutPage() {
 							Eliminate administrative friction.
 						</h3>
 						<p className="body-text" style={{ lineHeight: 1.7 }}>
-							Service businesses lose significant momentum to manual admin tasks — chasing unpaid invoices, copying data into CRMs, and emailing schedules. We construct hidden operational layers that automate triggers and files, letting you spend your focus exclusively on what you do best.
+							Service businesses lose significant momentum to manual admin tasks
+							— chasing unpaid invoices, copying data into CRMs, and emailing
+							schedules. We construct hidden operational layers that automate
+							triggers and files, letting you spend your focus exclusively on
+							what you do best.
 						</p>
 					</div>
 

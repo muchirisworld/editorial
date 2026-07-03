@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CompositionIndex } from "@/components/compositions/CompositionIndex";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -239,7 +240,8 @@ function Home() {
 						lineHeight: 1.4,
 					}}
 				>
-					Design and engineering for service businesses that need more than a website.
+					Design and engineering for service businesses that need more than a
+					website.
 				</p>
 			</section>
 
@@ -249,8 +251,13 @@ function Home() {
 					ref={introRef}
 					className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16"
 				>
-					<p className="body-text" style={{ fontSize: "16px", lineHeight: 1.6 }}>
-						We are a design-and-engineering studio helping independent professionals, agencies, consultants, creatives, and small service businesses turn their online presence into a real{" "}
+					<p
+						className="body-text"
+						style={{ fontSize: "16px", lineHeight: 1.6 }}
+					>
+						We are a design-and-engineering studio helping independent
+						professionals, agencies, consultants, creatives, and small service
+						businesses turn their online presence into a real{" "}
 						<em
 							style={{
 								fontFamily: "var(--font-serif)",
@@ -258,9 +265,13 @@ function Home() {
 							}}
 						>
 							business pipeline
-						</em>.
+						</em>
+						.
 					</p>
-					<p className="body-text" style={{ fontSize: "16px", lineHeight: 1.6 }}>
+					<p
+						className="body-text"
+						style={{ fontSize: "16px", lineHeight: 1.6 }}
+					>
 						Our philosophy merges the{" "}
 						<em
 							style={{
@@ -285,7 +296,10 @@ function Home() {
 			</section>
 
 			{/* ═══ Selected Works ═══ */}
-			<section id="works" className="section-padding py-24 border-t border-[rgba(0,0,0,0.06)]">
+			<section
+				id="works"
+				className="section-padding py-24 border-t border-[rgba(0,0,0,0.06)]"
+			>
 				<div
 					ref={worksHeaderRef}
 					className="flex items-baseline justify-between mb-4"
@@ -359,9 +373,7 @@ function Home() {
 										</h3>
 										<p className="label-text mt-1">{project.description}</p>
 									</div>
-									<span className="label-text shrink-0">
-										{project.company}
-									</span>
+									<span className="label-text shrink-0">{project.company}</span>
 								</div>
 							</Link>
 						</div>
@@ -381,10 +393,20 @@ function Home() {
 
 			{/* ═══ Pipeline Process Map Section (New Visual Component) ═══ */}
 			<section className="section-padding py-24 border-t border-[rgba(0,0,0,0.06)] bg-white/20">
-				<div ref={processTitleRef} className="flex justify-between items-baseline mb-12">
+				<div
+					ref={processTitleRef}
+					className="flex justify-between items-baseline mb-12"
+				>
 					<span className="label-text">Methodology</span>
-					<h2 className="section-heading" style={{ fontSize: "clamp(32px, 4vw, 48px)" }}>Our Process</h2>
-					<span className="label-text hidden md:inline">Sequential Execution</span>
+					<h2
+						className="section-heading"
+						style={{ fontSize: "clamp(32px, 4vw, 48px)" }}
+					>
+						Our Process
+					</h2>
+					<span className="label-text hidden md:inline">
+						Sequential Execution
+					</span>
 				</div>
 
 				<div
@@ -416,9 +438,7 @@ function Home() {
 							>
 								{step.title}
 							</h3>
-							<p className="label-text text-xs leading-relaxed">
-								{step.desc}
-							</p>
+							<p className="label-text text-xs leading-relaxed">{step.desc}</p>
 						</div>
 					))}
 				</div>
@@ -436,7 +456,9 @@ function Home() {
 							Bespoke frontends & robust workflow systems.
 						</h2>
 						<p className="body-text mb-6">
-							We build high-converting websites, booking flows, and custom brand designs, backed by lead collection and Stripe integrations that keep operational workflows error-free.
+							We build high-converting websites, booking flows, and custom brand
+							designs, backed by lead collection and Stripe integrations that
+							keep operational workflows error-free.
 						</p>
 						<Link
 							to="/capabilities"
@@ -463,7 +485,9 @@ function Home() {
 							className="body-text italic -mt-6 mb-4"
 							style={{ fontFamily: "var(--font-body)" }}
 						>
-							The Company didn't just rebuild our public site — they automated our entire booking and proposal pipeline. We save hours of admin work every single week.
+							The Company didn't just rebuild our public site — they automated
+							our entire booking and proposal pipeline. We save hours of admin
+							work every single week.
 						</p>
 						<span
 							className="label-text block font-semibold"
@@ -496,8 +520,13 @@ function Home() {
 					>
 						Manifesto
 					</p>
-					<p className="body-text mb-8 text-center" style={{ fontSize: "16px", lineHeight: 1.8 }}>
-						We believe that a website should be more than an online brochure. It should be the core engine of your business pipeline. We design and engineer premium visual surfaces backed by automation.
+					<p
+						className="body-text mb-8 text-center"
+						style={{ fontSize: "16px", lineHeight: 1.8 }}
+					>
+						We believe that a website should be more than an online brochure. It
+						should be the core engine of your business pipeline. We design and
+						engineer premium visual surfaces backed by automation.
 					</p>
 					<Link
 						to="/about"
@@ -508,6 +537,10 @@ function Home() {
 					</Link>
 				</div>
 			</section>
+
+			<div className="bg-white/20 border-y border-[rgba(0,0,0,0.06)]">
+				<CompositionIndex />
+			</div>
 		</div>
 	);
 }

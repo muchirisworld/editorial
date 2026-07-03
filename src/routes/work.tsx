@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { InteractiveSandbox } from "@/components/compositions/InteractiveSandbox";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,8 +47,7 @@ const ARCHIVE_ITEMS = [
 	{
 		title: "unprompted.in",
 		category: "Studio Site",
-		image:
-			"https://framerusercontent.com/images/sWMyVYc484NZIMEFt8UcJyUZo.png",
+		image: "https://framerusercontent.com/images/sWMyVYc484NZIMEFt8UcJyUZo.png",
 	},
 	{
 		title: "spatial pipelines",
@@ -160,7 +160,7 @@ function WorksPage() {
 	return (
 		<div ref={mainRef} className="relative z-10 pt-28">
 			{/* Page Header & Filters */}
-			<header className="mb-16 section-padding flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+			<header className="mb-12 section-padding flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
 				<h1
 					ref={titleRef}
 					className="leading-none"
@@ -225,8 +225,22 @@ function WorksPage() {
 				</div>
 			</header>
 
+			{/* Composed case study interactive sandbox */}
+			<section className="section-padding pb-16">
+				<InteractiveSandbox />
+			</section>
+
 			{/* Project Catalog List */}
 			<section className="section-padding pb-24 min-h-[400px]">
+				<div className="border-b border-black/[0.08] pb-4 mb-12">
+					<span className="text-xs uppercase tracking-widest text-muted-foreground font-body">
+						Catalog List
+					</span>
+					<h2 className="text-2xl font-medium mt-1 font-heading tracking-tight">
+						Structured Chronicles
+					</h2>
+				</div>
+
 				<div className="flex flex-col gap-16">
 					{filteredProjects.map((project, i) => (
 						<div
@@ -278,9 +292,7 @@ function WorksPage() {
 										</h3>
 										<p className="label-text mt-1">{project.description}</p>
 									</div>
-									<span className="label-text shrink-0">
-										{project.company}
-									</span>
+									<span className="label-text shrink-0">{project.company}</span>
 								</div>
 							</Link>
 						</div>
