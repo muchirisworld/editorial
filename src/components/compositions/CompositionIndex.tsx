@@ -69,17 +69,8 @@ export function CompositionIndex() {
 						<Sparkles className="w-3 h-3" />
 						High-Level Compositions
 					</span>
-					<h2
-						className="mt-2 font-heading font-semibold tracking-tight leading-none"
-						style={{
-							fontSize: "clamp(36px, 5vw, 76px)",
-							letterSpacing: "-0.05em",
-						}}
-					>
-						<span
-							className="font-serif italic font-normal mr-3"
-							style={{ letterSpacing: "-0.03em" }}
-						>
+					<h2 className="mt-2 page-heading">
+						<span className="serif-accent mr-3">
 							Four
 						</span>
 						Composed Systems.
@@ -93,22 +84,15 @@ export function CompositionIndex() {
 				</p>
 			</div>
 
-			{/* Composition Bento Preview Grid */}
-			<div className="section-padding grid grid-cols-1 md:grid-cols-6 gap-6 items-stretch">
+			{/* Composition card visualizers grid */}
+			<div className="section-padding grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch relative z-10">
 				{COMPOSITIONS.map((comp, idx) => {
 					const Icon = comp.icon;
 					const isHovered = hoveredIdx === idx;
-
-					// Layout: prior color staggered visual layout
-					// Bento grid spanning logic
 					const span =
-						idx === 0
-							? "md:col-span-3"
-							: idx === 1
-								? "md:col-span-3"
-								: idx === 2
-									? "md:col-span-4"
-									: "md:col-span-2";
+						idx === 0 || idx === 3
+							? "md:col-span-4"
+							: "md:col-span-2";
 
 					return (
 						<Link
@@ -117,7 +101,7 @@ export function CompositionIndex() {
 							onMouseEnter={() => setHoveredIdx(idx)}
 							onMouseLeave={() => setHoveredIdx(null)}
 							className={cn(
-								"group relative rounded-2xl border bg-white/40 backdrop-blur-sm overflow-hidden cursor-pointer transition-all duration-500 hover:bg-white/90 hover:shadow-[0_20px_80px_-20px_rgba(0,0,0,0.1)] flex flex-col justify-between min-h-[260px]",
+								"group relative glass-card rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:bg-white/90 hover:shadow-[0_20px_80px_-20px_rgba(0,0,0,0.1)] flex flex-col justify-between min-h-[260px]",
 								span,
 								comp.accent,
 							)}
@@ -125,7 +109,7 @@ export function CompositionIndex() {
 							{/* Internal mock frame visuals simulating the actual composition */}
 							<div className="p-7 pb-3 flex justify-between items-baseline">
 								<div className="flex items-center gap-2">
-									<div className="p-2 rounded-lg border border-black/10 text-[#181818] bg-white shadow-sm group-hover:bg-black group-hover:text-white transition-colors">
+									<div className="p-2 rounded-lg border border-border-inline text-foreground bg-white shadow-sm group-hover:bg-black group-hover:text-white transition-colors">
 										<Icon className="w-4 h-4" />
 									</div>
 									<span className="text-xs font-bold uppercase tracking-widest text-neutral-500 font-body">
@@ -134,14 +118,14 @@ export function CompositionIndex() {
 								</div>
 								<motion.div
 									animate={{ x: isHovered ? 4 : 0, y: isHovered ? -4 : 0 }}
-									className="w-8 h-8 rounded-full border border-black/10 bg-white flex items-center justify-center text-neutral-500 shadow-sm group-hover:text-black group-hover:border-black transition-colors"
+									className="w-8 h-8 rounded-full border border-border-inline bg-white flex items-center justify-center text-neutral-500 shadow-sm group-hover:text-black group-hover:border-black transition-colors"
 								>
 									<ArrowUpRight className="w-4 h-4" />
 								</motion.div>
 							</div>
 
 							<div className="px-7">
-								<h3 className="text-2xl font-medium font-heading tracking-tight text-[#181818]">
+								<h3 className="text-2xl font-medium font-heading tracking-tight text-foreground">
 									{comp.title}
 								</h3>
 								<p className="text-[12px] text-muted-foreground mt-2 leading-relaxed font-body">
@@ -150,7 +134,7 @@ export function CompositionIndex() {
 							</div>
 
 							{/* Mini-visual Preview Area (Mimicking the actual composition) */}
-							<div className="relative w-full h-28 mt-6 overflow-hidden border-t border-black/[0.04]">
+							<div className="relative w-full h-28 mt-6 overflow-hidden border-t border-border-subtle">
 								{/* 1. ENGINE Preview */}
 								{comp.id === "engine" && (
 									<div className="absolute inset-0 px-7 flex items-center justify-between">
@@ -158,30 +142,29 @@ export function CompositionIndex() {
 										<svg
 											className="flex-1 mx-3"
 											viewBox="0 0 100 20"
-											preserveAspectRatio="none"
 										>
+											<title>Integration beam pathway animation</title>
 											<path
-												d="M 0 10 Q 50 -5 100 10"
-												stroke="rgba(0,0,0,0.1)"
+												d="M 0,10 Q 25,0 50,10 T 100,10"
 												fill="none"
-												strokeWidth="1"
-											/>
-											<motion.path
-												d="M 0 10 Q 50 -5 100 10"
-												stroke="#10b981"
-												fill="none"
+												stroke="rgba(0,0,0,0.06)"
 												strokeWidth="1.5"
-												strokeDasharray="20,30"
-												animate={{ strokeDashoffset: [0, -50] }}
+											/>
+											{/* Beam particle pulses */}
+											<motion.circle
+												r="2"
+												fill="#10b981"
+												animate={{
+													cx: [0, 100],
+													cy: [10, 10], // rough linear proxy
+												}}
 												transition={{
-													repeat: Infinity,
-													duration: 2,
-													ease: "linear",
+													cx: { repeat: Infinity, duration: 2, ease: "linear" },
 												}}
 											/>
 										</svg>
-										<div className="w-4 h-4 rounded-sm bg-black flex items-center justify-center text-emerald-400">
-											<Cpu className="w-2.5 h-2.5" />
+										<div className="w-3 h-3 rounded-full bg-[#181818] shadow-sm flex items-center justify-center">
+											<span className="w-1 h-1 rounded-full bg-emerald-400" />
 										</div>
 									</div>
 								)}
@@ -189,9 +172,9 @@ export function CompositionIndex() {
 								{/* 2. SANDBOX Preview */}
 								{comp.id === "sandbox" && (
 									<div className="absolute inset-0 px-7 flex items-end justify-between pb-3">
-										<div className="w-12 h-10 bg-white border border-black/10 rounded shadow-sm rotate-[-4deg]" />
-										<div className="w-12 h-10 bg-white border border-black/10 rounded shadow-sm translate-y-[-2px]" />
-										<div className="w-12 h-10 bg-white border border-black/10 rounded shadow-sm rotate-[5deg]" />
+										<div className="w-12 h-10 bg-white border border-border-inline rounded shadow-sm rotate-[-4deg]" />
+										<div className="w-12 h-10 bg-white border border-border-inline rounded shadow-sm translate-y-[-2px]" />
+										<div className="w-12 h-10 bg-white border border-border-inline rounded shadow-sm rotate-[5deg]" />
 									</div>
 								)}
 
@@ -210,10 +193,10 @@ export function CompositionIndex() {
 								{comp.id === "inquiry" && (
 									<div className="absolute inset-0 px-7 flex flex-col justify-center gap-1.5">
 										<div className="flex gap-1.5">
-											<span className="text-[9px] font-bold text-black">
+											<span className="text-[9px] font-bold text-foreground">
 												Step 2 of 4
 											</span>
-											<span className="text-[9px] text-neutral-400 uppercase tracking-widest">
+											<span className="text-[9px] text-muted-foreground uppercase tracking-widest">
 												TARGETS
 											</span>
 										</div>
@@ -222,7 +205,7 @@ export function CompositionIndex() {
 											<div className="h-1.5 w-16 bg-black rounded-full" />
 											<div className="h-1.5 w-12 bg-black/10 rounded-full" />
 										</div>
-										<div className="text-[9px] text-neutral-400 italic">
+										<div className="text-[9px] text-muted-foreground italic">
 											Write what comes to mind...
 										</div>
 									</div>

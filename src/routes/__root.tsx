@@ -63,19 +63,61 @@ function RootDocument() {
 	}, []);
 
 	useEffect(() => {
-		// Set up nav background color toggling on scroll
+		const isHomePage = location.pathname === "/";
+
+		// Initialize styles depending on whether we are on the homepage
+		if (isHomePage) {
+			if (navRef.current) {
+				navRef.current.style.opacity = "0";
+				navRef.current.style.pointerEvents = "none";
+				navRef.current.style.transform = "translateY(-10px)";
+				navRef.current.style.transition = "opacity 0.4s ease, transform 0.4s ease, background-color 0.3s ease";
+			}
+		} else {
+			if (navRef.current) {
+				navRef.current.style.opacity = "1";
+				navRef.current.style.pointerEvents = "auto";
+				navRef.current.style.transform = "translateY(0)";
+				navRef.current.style.transition = "background-color 0.3s ease";
+			}
+		}
+
+		// Set up nav background color & visibility toggling on scroll
 		const trigger = ScrollTrigger.create({
 			start: "top -80",
 			onUpdate: (self) => {
 				if (!navRef.current) return;
-				if (self.direction === 1 && self.scroll() > 80) {
-					navRef.current.style.backgroundColor = "rgba(241,241,241,0.85)";
-					navRef.current.style.backdropFilter = "blur(12px)";
-					navRef.current.style.webkitBackdropFilter = "blur(12px)";
-				} else if (self.scroll() <= 80) {
-					navRef.current.style.backgroundColor = "transparent";
-					navRef.current.style.backdropFilter = "none";
-					navRef.current.style.webkitBackdropFilter = "none";
+				const scrollY = self.scroll();
+
+				if (isHomePage) {
+					// On homepage, only show navigation after scrolling past hero section (approx 80vh)
+					const threshold = window.innerHeight * 0.8;
+					if (scrollY > threshold) {
+						navRef.current.style.opacity = "1";
+						navRef.current.style.pointerEvents = "auto";
+						navRef.current.style.transform = "translateY(0)";
+						navRef.current.style.backgroundColor = "rgba(241,241,241,0.85)";
+						navRef.current.style.backdropFilter = "blur(12px)";
+						navRef.current.style.webkitBackdropFilter = "blur(12px)";
+					} else {
+						navRef.current.style.opacity = "0";
+						navRef.current.style.pointerEvents = "none";
+						navRef.current.style.transform = "translateY(-10px)";
+						navRef.current.style.backgroundColor = "transparent";
+						navRef.current.style.backdropFilter = "none";
+						navRef.current.style.webkitBackdropFilter = "none";
+					}
+				} else {
+					// Non-homepage scroll behavior
+					if (scrollY > 80) {
+						navRef.current.style.backgroundColor = "rgba(241,241,241,0.85)";
+						navRef.current.style.backdropFilter = "blur(12px)";
+						navRef.current.style.webkitBackdropFilter = "blur(12px)";
+					} else {
+						navRef.current.style.backgroundColor = "transparent";
+						navRef.current.style.backdropFilter = "none";
+						navRef.current.style.webkitBackdropFilter = "none";
+					}
 				}
 			},
 		});
@@ -91,7 +133,7 @@ function RootDocument() {
 			<head>
 				<HeadContent />
 			</head>
-			<body className="min-h-screen bg-[#f1f1f1] text-[#181818]">
+			<body className="min-h-screen bg-background text-foreground">
 				<ReactLenis ref={lenisRef} options={{ autoRaf: false }} root>
 					{/* Custom Cursor & Curtain Transition */}
 					<CustomCursor />
@@ -100,18 +142,18 @@ function RootDocument() {
 					{/* ═══ Background Column Lines ═══ */}
 					<div className="fixed inset-0 pointer-events-none z-0 section-padding">
 						<div className="relative h-full w-full flex justify-between">
-							<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
-							<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
-							<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
-							<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
+							<div className="w-px h-full bg-border-inline" />
+							<div className="w-px h-full bg-border-inline" />
+							<div className="w-px h-full bg-border-inline" />
+							<div className="w-px h-full bg-border-inline" />
+							<div className="w-px h-full bg-border-inline" />
 						</div>
 					</div>
 
 					{/* ═══ Global Navigation ═══ */}
 					<nav
 						ref={navRef}
-						className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 h-14 transition-colors duration-300"
-						style={{ backgroundColor: "transparent" }}
+						className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 h-14 transition-colors duration-300 bg-transparent"
 					>
 						<Link
 							to="/"
@@ -173,8 +215,7 @@ function RootDocument() {
 					{!isContactPage && (
 						<footer
 							ref={footerRef}
-							className="relative z-10"
-							style={{ backgroundColor: "#000" }}
+							className="relative z-10 bg-black"
 						>
 							<div className="px-6 md:px-10 py-20 md:py-32">
 								<div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 mb-16 md:mb-24 items-center">
@@ -185,32 +226,18 @@ function RootDocument() {
 											loading="lazy"
 											className="w-40 md:w-56 h-auto"
 										/>
-										<span
-											className="mt-3 text-xs"
-											style={{
-												fontFamily: "var(--font-body)",
-												color: "rgb(120,120,120)",
-											}}
-										>
+										<span className="mt-3 text-xs font-body text-neutral-500">
 											phone.obj
 										</span>
 									</div>
 
 									<div className="flex flex-col items-start gap-4">
-										<p
-											className="text-lg md:text-xl text-white max-w-sm"
-											style={{
-												fontFamily: "var(--font-body)",
-												lineHeight: 1.5,
-												letterSpacing: "-0.01em",
-											}}
-										>
+										<p className="text-lg md:text-xl text-white max-w-sm font-body leading-relaxed tracking-tight">
 											Ready to turn your online presence into a real business pipeline?
 										</p>
 										<Link
 											to="/contact"
-											className="text-sm text-white underline hover:opacity-60 transition-opacity"
-											style={{ fontFamily: "var(--font-body)" }}
+											className="text-sm text-white underline hover:opacity-60 transition-opacity font-body"
 										>
 											Start a project with us →
 										</Link>
@@ -218,19 +245,7 @@ function RootDocument() {
 								</div>
 
 								{/* "Let's Build" stroke heading */}
-								<p
-									className="text-center mb-12 md:mb-16 select-none"
-									style={{
-										fontFamily: "var(--font-serif)",
-										fontStyle: "italic",
-										fontSize: "clamp(60px, 18vw, 280px)",
-										letterSpacing: "-0.05em",
-										lineHeight: 0.84,
-										WebkitTextStrokeWidth: "1px",
-										WebkitTextStrokeColor: "rgba(255,255,255,0.35)",
-										color: "transparent",
-									}}
-								>
+								<p className="text-center mb-12 md:mb-16 select-none stroke-heading stroke-heading-md text-stroke-white-subtle">
 									Let's Build
 								</p>
 
@@ -238,8 +253,7 @@ function RootDocument() {
 								<div className="flex items-center justify-center gap-8">
 									<a
 										href="mailto:hello@thecompany.studio"
-										className="text-sm text-white transition-opacity hover:opacity-60"
-										style={{ fontFamily: "var(--font-body)" }}
+										className="text-sm text-white transition-opacity hover:opacity-60 font-body"
 									>
 										(Email)
 									</a>
@@ -247,8 +261,7 @@ function RootDocument() {
 										href="https://linkedin.com"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="text-sm text-white transition-opacity hover:opacity-60"
-										style={{ fontFamily: "var(--font-body)" }}
+										className="text-sm text-white transition-opacity hover:opacity-60 font-body"
 									>
 										(LinkedIn)
 									</a>
@@ -256,8 +269,7 @@ function RootDocument() {
 										href="https://x.com"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="text-sm text-white transition-opacity hover:opacity-60"
-										style={{ fontFamily: "var(--font-body)" }}
+										className="text-sm text-white transition-opacity hover:opacity-60 font-body"
 									>
 										(x.com)
 									</a>
@@ -265,20 +277,9 @@ function RootDocument() {
 							</div>
 
 							{/* Bottom bar */}
-							<div
-								className="flex items-center justify-center h-9"
-								style={{
-									borderTop: "1px solid rgba(255,255,255,0.1)",
-								}}
-							>
-								<span
-									className="text-xs"
-									style={{
-										fontFamily: "var(--font-body)",
-										color: "rgb(120,120,120)",
-									}}
-								>
-									The Company Studio ✤ © {new Date().getFullYear()}
+							<div className="flex items-center justify-center h-9 border-t border-white/10">
+								<span className="text-xs font-body text-neutral-500">
+									© {new Date().getFullYear()} The Company.
 								</span>
 							</div>
 						</footer>

@@ -183,13 +183,9 @@ function ContactPage() {
 				</span>
 				<h1
 					ref={titleRef}
-					className="leading-none font-heading font-semibold text-neutral-900 flex flex-wrap items-baseline gap-x-3"
-					style={{
-						fontSize: "clamp(28px, 6vw, 64px)",
-						letterSpacing: "-0.04em",
-					}}
+					className="leading-none font-heading font-semibold text-neutral-900 flex flex-wrap items-baseline gap-x-3 text-4xl md:text-5xl lg:text-6xl tracking-tight"
 				>
-					<span className="text-neutral-400 font-serif italic font-normal">
+					<span className="text-neutral-400 serif-accent font-normal mr-2">
 						Contact Studio ✤
 					</span>
 					<span className="inline-block min-w-[280px] bg-gradient-to-r from-neutral-950 to-neutral-700 bg-clip-text text-transparent">

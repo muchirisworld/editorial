@@ -197,17 +197,13 @@ function CaseStudyPage() {
 
 	if (!data) {
 		return (
-			<div className="min-h-screen flex flex-col items-center justify-center bg-[#f1f1f1] px-4 text-center">
-				<h1
-					className="text-2xl font-semibold mb-4"
-					style={{ fontFamily: "var(--font-heading)" }}
-				>
+			<div className="min-h-screen flex flex-col items-center justify-center bg-background px-4 text-center">
+				<h1 className="text-2xl font-semibold mb-4 font-heading">
 					Project not found
 				</h1>
 				<Link
 					to="/"
-					className="text-sm font-medium hover:opacity-60 transition-opacity underline"
-					style={{ fontFamily: "var(--font-body)" }}
+					className="text-sm font-medium hover:opacity-60 transition-opacity underline font-body"
 				>
 					Back to Home
 				</Link>
@@ -218,23 +214,22 @@ function CaseStudyPage() {
 	return (
 		<div
 			ref={mainRef}
-			className="relative min-h-screen bg-[#f1f1f1] text-[#181818]"
+			className="relative min-h-screen bg-background text-foreground"
 		>
 			{/* ═══ Background Column Lines ═══ */}
 			<div className="fixed inset-0 pointer-events-none z-0 section-padding">
 				<div className="relative h-full w-full flex justify-between">
-					<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
-					<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
-					<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
-					<div className="w-px h-full bg-[rgba(0,0,0,0.07)]" />
+					<div className="w-px h-full bg-border-inline" />
+					<div className="w-px h-full bg-border-inline" />
+					<div className="w-px h-full bg-border-inline" />
+					<div className="w-px h-full bg-border-inline" />
 				</div>
 			</div>
 
 			{/* ═══ Navigation ═══ */}
 			<nav
 				ref={navRef}
-				className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 h-14 transition-colors duration-300"
-				style={{ backgroundColor: "transparent" }}
+				className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 h-14 transition-colors duration-300 bg-transparent"
 			>
 				<Link to="/" className="nav-link cursor-pointer">
 					(Home)
@@ -264,15 +259,7 @@ function CaseStudyPage() {
 			<div ref={contentRef} className="relative z-10 section-padding py-16 md:py-24">
 				{/* Title and Metadata */}
 				<div className="fade-section mb-16">
-					<h1
-						className="leading-none mb-4"
-						style={{
-							fontFamily: "var(--font-heading)",
-							fontWeight: 600,
-							fontSize: "clamp(32px, 6vw, 64px)",
-							letterSpacing: "-0.05em",
-						}}
-					>
+					<h1 className="leading-none mb-4 page-heading">
 						{data.title}
 					</h1>
 					<div className="flex flex-wrap gap-x-8 gap-y-2 mt-6">
@@ -280,10 +267,7 @@ function CaseStudyPage() {
 							<span className="label-text block text-xs uppercase tracking-wider">
 								Client
 							</span>
-							<span
-								className="text-sm font-semibold mt-1 block"
-								style={{ fontFamily: "var(--font-body)" }}
-							>
+							<span className="text-sm font-semibold mt-1 block font-body">
 								{data.company}
 							</span>
 						</div>
@@ -291,10 +275,7 @@ function CaseStudyPage() {
 							<span className="label-text block text-xs uppercase tracking-wider">
 								Role
 							</span>
-							<span
-								className="text-sm font-semibold mt-1 block"
-								style={{ fontFamily: "var(--font-body)" }}
-							>
+							<span className="text-sm font-semibold mt-1 block font-body">
 								{data.role}
 							</span>
 						</div>
@@ -302,68 +283,47 @@ function CaseStudyPage() {
 							<span className="label-text block text-xs uppercase tracking-wider">
 								Duration
 							</span>
-							<span
-								className="text-sm font-semibold mt-1 block"
-								style={{ fontFamily: "var(--font-body)" }}
-							>
+							<span className="text-sm font-semibold mt-1 block font-body">
 								{data.duration}
 							</span>
 						</div>
 					</div>
-					<p
-						className="label-text mt-8 text-lg max-w-2xl"
-						style={{ lineHeight: 1.5 }}
-					>
+					<p className="label-text mt-8 text-lg max-w-2xl leading-relaxed">
 						{data.description}
 					</p>
 				</div>
 
-				<div
-					className="w-full h-px mb-12"
-					style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-				/>
+				<div className="divider mb-12" />
 
 				{/* Overview Section */}
 				<div className="fade-section grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-					<h2
-						className="text-sm font-semibold uppercase tracking-wider"
-						style={{ fontFamily: "var(--font-body)" }}
-					>
+					<h2 className="text-sm font-semibold uppercase tracking-wider font-body">
 						Overview
 					</h2>
 					<div className="md:col-span-2">
-						<p className="body-text" style={{ fontSize: "15px", lineHeight: 1.7 }}>
+						<p className="body-text-md">
 							{data.overview}
 						</p>
 					</div>
 				</div>
 
-				<div
-					className="w-full h-px mb-12"
-					style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-				/>
+				<div className="divider mb-12" />
 
 				{/* Challenge & Solution */}
 				<div className="fade-section grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
 					<div>
-						<h3
-							className="text-sm font-semibold uppercase tracking-wider mb-4"
-							style={{ fontFamily: "var(--font-body)" }}
-						>
+						<h3 className="text-sm font-semibold uppercase tracking-wider mb-4 font-body">
 							The Challenge
 						</h3>
-						<p className="body-text" style={{ lineHeight: 1.6 }}>
+						<p className="body-text leading-relaxed">
 							{data.challenge}
 						</p>
 					</div>
 					<div>
-						<h3
-							className="text-sm font-semibold uppercase tracking-wider mb-4"
-							style={{ fontFamily: "var(--font-body)" }}
-						>
+						<h3 className="text-sm font-semibold uppercase tracking-wider mb-4 font-body">
 							Our Solution
 						</h3>
-						<p className="body-text" style={{ lineHeight: 1.6 }}>
+						<p className="body-text leading-relaxed">
 							{data.solution}
 						</p>
 					</div>
@@ -372,27 +332,18 @@ function CaseStudyPage() {
 				{/* Custom sections */}
 				{data.sections.map((sec, index) => (
 					<div key={sec.title}>
-						<div
-							className="w-full h-px mb-12"
-							style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-						/>
+						<div className="divider mb-12" />
 						<div className="fade-section grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 							<div className="flex gap-4">
-								<span
-									className="label-text font-mono text-sm"
-									style={{ opacity: 0.5 }}
-								>
+								<span className="label-text font-mono text-sm opacity-50">
 									0{index + 1}
 								</span>
-								<h2
-									className="text-sm font-semibold uppercase tracking-wider"
-									style={{ fontFamily: "var(--font-body)" }}
-								>
+								<h2 className="text-sm font-semibold uppercase tracking-wider font-body">
 									{sec.title}
 								</h2>
 							</div>
 							<div className="md:col-span-2">
-								<p className="body-text" style={{ lineHeight: 1.6 }}>
+								<p className="body-text leading-relaxed">
 									{sec.content}
 								</p>
 							</div>
@@ -401,12 +352,11 @@ function CaseStudyPage() {
 				))}
 
 				{/* Back link */}
-				<div className="fade-section pt-10 border-t border-[rgba(0,0,0,0.1)]">
+				<div className="fade-section pt-10 border-t border-border-medium">
 					<Link
 						to="/"
 						hash="works"
-						className="inline-flex items-center gap-2 text-sm font-medium hover:opacity-60 transition-opacity"
-						style={{ fontFamily: "var(--font-body)" }}
+						className="inline-flex items-center gap-2 text-sm font-medium hover:opacity-60 transition-opacity font-body"
 					>
 						← Back to Works
 					</Link>
@@ -414,29 +364,16 @@ function CaseStudyPage() {
 			</div>
 
 			{/* ═══ Footer ═══ */}
-			<section className="relative" style={{ backgroundColor: "#000" }}>
+			<section className="relative bg-black">
 				<div className="px-6 md:px-10 py-20 md:py-32">
-					<p
-						className="text-center mb-12 md:mb-16"
-						style={{
-							fontFamily: "var(--font-serif)",
-							fontStyle: "italic",
-							fontSize: "clamp(60px, 18vw, 280px)",
-							letterSpacing: "-0.05em",
-							lineHeight: 0.84,
-							WebkitTextStrokeWidth: "1px",
-							WebkitTextStrokeColor: "rgba(255,255,255,0.35)",
-							color: "transparent",
-						}}
-					>
+					<p className="text-center mb-12 md:mb-16 select-none stroke-heading stroke-heading-md text-stroke-white-subtle">
 						Let's Build
 					</p>
 
 					<div className="flex items-center justify-center gap-8">
 						<a
 							href="mailto:hello@thecompany.studio"
-							className="text-sm text-white transition-opacity hover:opacity-60"
-							style={{ fontFamily: "var(--font-body)" }}
+							className="text-sm text-white transition-opacity hover:opacity-60 font-body"
 						>
 							(Email)
 						</a>
@@ -444,8 +381,7 @@ function CaseStudyPage() {
 							href="https://linkedin.com"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-sm text-white transition-opacity hover:opacity-60"
-							style={{ fontFamily: "var(--font-body)" }}
+							className="text-sm text-white transition-opacity hover:opacity-60 font-body"
 						>
 							(LinkedIn)
 						</a>
@@ -453,27 +389,15 @@ function CaseStudyPage() {
 							href="https://x.com"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-sm text-white transition-opacity hover:opacity-60"
-							style={{ fontFamily: "var(--font-body)" }}
+							className="text-sm text-white transition-opacity hover:opacity-60 font-body"
 						>
 							(x.com)
 						</a>
 					</div>
 				</div>
 
-				<div
-					className="flex items-center justify-center h-9"
-					style={{
-						borderTop: "1px solid rgba(255,255,255,0.1)",
-					}}
-				>
-					<span
-						className="text-sm"
-						style={{
-							fontFamily: "var(--font-body)",
-							color: "rgb(120,120,120)",
-						}}
-					>
+				<div className="flex items-center justify-center h-9 border-t border-white/10">
+					<span className="text-sm font-body text-neutral-500">
 						The Company Studio ✤ © 2026
 					</span>
 				</div>

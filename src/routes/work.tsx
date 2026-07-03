@@ -163,22 +163,9 @@ function WorksPage() {
 			<header className="mb-12 section-padding flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
 				<h1
 					ref={titleRef}
-					className="leading-none"
-					style={{
-						fontFamily: "var(--font-heading)",
-						fontWeight: 600,
-						fontSize: "clamp(36px, 8vw, 76px)",
-						letterSpacing: "-0.05em",
-					}}
+					className="leading-none page-heading"
 				>
-					<span
-						style={{
-							fontFamily: "var(--font-serif)",
-							fontStyle: "italic",
-							fontWeight: 400,
-							letterSpacing: "-0.03em",
-						}}
-					>
+					<span className="serif-accent">
 						Selected
 					</span>
 					<span className="ml-4">Works</span>
@@ -188,36 +175,27 @@ function WorksPage() {
 				<div className="flex gap-2">
 					<button
 						onClick={() => setFilter("all")}
-						className={`px-4 py-2 text-xs rounded-full border transition-all cursor-pointer bg-transparent ${
-							filter === "all"
-								? "border-black font-semibold"
-								: "border-black/[0.08] hover:border-black/30 text-muted-foreground"
+						className={`btn-pill ${
+							filter === "all" ? "btn-pill-active" : "btn-pill-inactive"
 						}`}
-						style={{ fontFamily: "var(--font-body)" }}
 						type="button"
 					>
 						(All)
 					</button>
 					<button
 						onClick={() => setFilter("design")}
-						className={`px-4 py-2 text-xs rounded-full border transition-all cursor-pointer bg-transparent ${
-							filter === "design"
-								? "border-black font-semibold"
-								: "border-black/[0.08] hover:border-black/30 text-muted-foreground"
+						className={`btn-pill ${
+							filter === "design" ? "btn-pill-active" : "btn-pill-inactive"
 						}`}
-						style={{ fontFamily: "var(--font-body)" }}
 						type="button"
 					>
 						(Design Focus)
 					</button>
 					<button
 						onClick={() => setFilter("automation")}
-						className={`px-4 py-2 text-xs rounded-full border transition-all cursor-pointer bg-transparent ${
-							filter === "automation"
-								? "border-black font-semibold"
-								: "border-black/[0.08] hover:border-black/30 text-muted-foreground"
+						className={`btn-pill ${
+							filter === "automation" ? "btn-pill-active" : "btn-pill-inactive"
 						}`}
-						style={{ fontFamily: "var(--font-body)" }}
 						type="button"
 					>
 						(Systems Focus)
@@ -232,7 +210,7 @@ function WorksPage() {
 
 			{/* Project Catalog List */}
 			<section className="section-padding pb-24 min-h-[400px]">
-				<div className="border-b border-black/[0.08] pb-4 mb-12">
+				<div className="border-b border-border-inline pb-4 mb-12">
 					<span className="text-xs uppercase tracking-widest text-muted-foreground font-body">
 						Catalog List
 					</span>
@@ -268,8 +246,7 @@ function WorksPage() {
 											{project.tags.map((tag) => (
 												<span
 													key={tag}
-													className="text-[11px] font-medium bg-white/10 backdrop-blur-md text-white border border-white/15 px-3 py-1.5 rounded-full"
-													style={{ fontFamily: "var(--font-body)" }}
+													className="text-[11px] font-medium bg-white/10 backdrop-blur-md text-white border border-white/15 px-3 py-1.5 rounded-full font-body"
 												>
 													{tag}
 												</span>
@@ -281,13 +258,7 @@ function WorksPage() {
 								{/* Card info */}
 								<div className="mt-4 flex items-start justify-between gap-4">
 									<div>
-										<h3
-											className="text-sm font-semibold"
-											style={{
-												fontFamily: "var(--font-body)",
-												color: "var(--color-text)",
-											}}
-										>
+										<h3 className="text-sm font-semibold font-body text-foreground">
 											{project.title}
 										</h3>
 										<p className="label-text mt-1">{project.description}</p>
@@ -305,44 +276,23 @@ function WorksPage() {
 				{/* Circle clip-path transition wrapper */}
 				<div
 					ref={archiveWrapRef}
-					className="relative"
+					className="relative animate-clip-reveal bg-black"
 					style={
 						{
 							"--clip": "0%",
 							clipPath: "circle(var(--clip) at 50% 50%)",
-							backgroundColor: "#000",
 						} as React.CSSProperties
 					}
 				>
 					<div className="relative z-10 px-6 md:px-10 py-28 md:py-40">
 						<div ref={archiveContentRef}>
 							{/* Archive heading */}
-							<h2
-								className="text-center text-white mb-2"
-								style={{
-									fontFamily: "var(--font-heading)",
-									fontWeight: 400,
-									fontSize: "clamp(40px, 6vw, 76px)",
-									letterSpacing: "-0.05em",
-								}}
-							>
+							<h2 className="text-center text-white mb-2 page-heading font-normal">
 								Archive
 							</h2>
 
 							{/* "Digital" stroke heading */}
-							<p
-								className="text-center mb-16 md:mb-24 select-none"
-								style={{
-									fontFamily: "var(--font-serif)",
-									fontStyle: "italic",
-									fontSize: "clamp(80px, 20vw, 280px)",
-									letterSpacing: "-0.05em",
-									lineHeight: 0.84,
-									WebkitTextStrokeWidth: "1px",
-									WebkitTextStrokeColor: "rgba(255,255,255,0.3)",
-									color: "transparent",
-								}}
-							>
+							<p className="text-center mb-16 md:mb-24 select-none stroke-heading stroke-heading-lg text-stroke-white-subtle">
 								Digital
 							</p>
 
@@ -359,19 +309,10 @@ function WorksPage() {
 											/>
 										</div>
 										<div className="mt-3 flex items-center justify-between">
-											<span
-												className="text-sm text-white"
-												style={{ fontFamily: "var(--font-body)" }}
-											>
+											<span className="text-sm text-white font-body">
 												({item.title})
 											</span>
-											<span
-												className="text-sm"
-												style={{
-													fontFamily: "var(--font-body)",
-													color: "rgb(120,120,120)",
-												}}
-											>
+											<span className="text-sm font-body text-neutral-500">
 												{item.category}
 											</span>
 										</div>

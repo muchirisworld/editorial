@@ -101,20 +101,9 @@ function AboutPage() {
 			<header className="mb-20">
 				<h1
 					ref={titleRef}
-					className="leading-none mb-6 font-heading font-semibold"
-					style={{
-						fontSize: "clamp(36px, 8vw, 76px)",
-						letterSpacing: "-0.05em",
-					}}
+					className="leading-none mb-6 page-heading"
 				>
-					<span
-						style={{
-							fontFamily: "var(--font-serif)",
-							fontStyle: "italic",
-							fontWeight: 400,
-							letterSpacing: "-0.03em",
-						}}
-					>
+					<span className="serif-accent">
 						Our
 					</span>
 					<span className="ml-4">Manifesto</span>
@@ -124,73 +113,52 @@ function AboutPage() {
 					ref={bodyRef}
 					className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl"
 				>
-					<p
-						className="body-text"
-						style={{ fontSize: "16px", lineHeight: 1.6 }}
-					>
+					<p className="body-text-lg">
 						The Company was founded on a simple realization: most businesses
 						don't just need a prettier website; they need operational leverage.
 					</p>
-					<p
-						className="body-text"
-						style={{ fontSize: "16px", lineHeight: 1.6 }}
-					>
+					<p className="body-text-lg">
 						We bridge the gap between design craft and system engineering,
 						creating cohesive platforms that look premium and work autonomously.
 					</p>
 				</div>
 			</header>
 
-			<div
-				className="w-full h-px mb-16"
-				style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-			/>
+			<div className="divider mb-16" />
 
 			{/* Interactive Loop Component (New Component to resolve text-heaviness) */}
-			<section className="mb-24 p-6 md:p-8 border border-black/[0.05] rounded-xl bg-white/30 backdrop-blur-sm">
+			<section className="mb-24 p-6 md:p-8 glass-card">
 				<div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
 					<div>
 						<span className="label-text">Execution Cycle</span>
-						<h2
-							className="text-xl font-medium mt-1"
-							style={{ fontFamily: "var(--font-heading)" }}
-						>
+						<h2 className="text-xl font-medium mt-1 font-heading">
 							The Continuous Loop
 						</h2>
 					</div>
 					<div className="flex gap-2">
 						<button
 							onClick={() => setActiveStage("design")}
-							className={`px-4 py-2 text-xs rounded-full border transition-all cursor-pointer bg-transparent ${
-								activeStage === "design"
-									? "border-black font-semibold"
-									: "border-black/[0.08] hover:border-black/30"
+							className={`btn-pill ${
+								activeStage === "design" ? "btn-pill-active" : "btn-pill-inactive"
 							}`}
-							style={{ fontFamily: "var(--font-body)" }}
 							type="button"
 						>
 							(01. Design)
 						</button>
 						<button
 							onClick={() => setActiveStage("prototype")}
-							className={`px-4 py-2 text-xs rounded-full border transition-all cursor-pointer bg-transparent ${
-								activeStage === "prototype"
-									? "border-black font-semibold"
-									: "border-black/[0.08] hover:border-black/30"
+							className={`btn-pill ${
+								activeStage === "prototype" ? "btn-pill-active" : "btn-pill-inactive"
 							}`}
-							style={{ fontFamily: "var(--font-body)" }}
 							type="button"
 						>
 							(02. Prototype)
 						</button>
 						<button
 							onClick={() => setActiveStage("engineering")}
-							className={`px-4 py-2 text-xs rounded-full border transition-all cursor-pointer bg-transparent ${
-								activeStage === "engineering"
-									? "border-black font-semibold"
-									: "border-black/[0.08] hover:border-black/30"
+							className={`btn-pill ${
+								activeStage === "engineering" ? "btn-pill-active" : "btn-pill-inactive"
 							}`}
-							style={{ fontFamily: "var(--font-body)" }}
 							type="button"
 						>
 							(03. Engineering)
@@ -226,14 +194,8 @@ function AboutPage() {
 
 					{/* Active Details Description */}
 					<div className="p-6 border border-black/[0.04] bg-white/40 rounded-xl">
-						<h3
-							className="text-lg font-medium mb-3 flex items-center gap-2"
-							style={{ fontFamily: "var(--font-heading)" }}
-						>
-							<span
-								className="font-serif italic text-2xl"
-								style={{ color: "rgba(0,0,0,0.2)" }}
-							>
+						<h3 className="text-lg font-medium mb-3 flex items-center gap-2 font-heading">
+							<span className="serif-accent text-2xl opacity-20">
 								{activeStage === "design"
 									? "01"
 									: activeStage === "prototype"
@@ -254,10 +216,7 @@ function AboutPage() {
 				<NarrativePulse />
 			</section>
 
-			<div
-				className="w-full h-px mb-20"
-				style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-			/>
+			<div className="divider mb-20" />
 
 			{/* Core Beliefs / Split Sections */}
 			<div className="flex flex-col gap-24">
@@ -272,16 +231,10 @@ function AboutPage() {
 						<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body">
 							Belief 01
 						</h2>
-						<h3
-							className="text-2xl font-medium mb-6 font-heading"
-							style={{
-								lineHeight: 1.2,
-								letterSpacing: "-0.02em",
-							}}
-						>
+						<h3 className="text-2xl font-medium mb-6 font-heading leading-tight tracking-tight">
 							Taste is a functional requirement.
 						</h3>
-						<p className="body-text" style={{ lineHeight: 1.7 }}>
+						<p className="body-text-md">
 							Your public interface is the digital embodiment of your
 							reputation. When a website utilizes high-end typography, refined
 							color tokens, and deliberate animations, it commands authority and
@@ -298,10 +251,7 @@ function AboutPage() {
 					</div>
 				</div>
 
-				<div
-					className="w-full h-px"
-					style={{ backgroundColor: "rgba(0,0,0,0.06)" }}
-				/>
+				<div className="divider opacity-60" />
 
 				{/* Belief 2 */}
 				<div
@@ -314,16 +264,10 @@ function AboutPage() {
 						<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body">
 							Belief 02
 						</h2>
-						<h3
-							className="text-2xl font-medium mb-6 font-heading"
-							style={{
-								lineHeight: 1.2,
-								letterSpacing: "-0.02em",
-							}}
-						>
+						<h3 className="text-2xl font-medium mb-6 font-heading leading-tight tracking-tight">
 							Design and engineering must live together.
 						</h3>
-						<p className="body-text" style={{ lineHeight: 1.7 }}>
+						<p className="body-text-md">
 							Separating visual design from backend engineering creates broken
 							user journeys. We build our public React components in tight
 							coordination with databases, calendars, and stripe webhook
@@ -341,10 +285,7 @@ function AboutPage() {
 					</div>
 				</div>
 
-				<div
-					className="w-full h-px"
-					style={{ backgroundColor: "rgba(0,0,0,0.06)" }}
-				/>
+				<div className="divider opacity-60" />
 
 				{/* Belief 3 */}
 				<div
@@ -357,16 +298,10 @@ function AboutPage() {
 						<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-body">
 							Belief 03
 						</h2>
-						<h3
-							className="text-2xl font-medium mb-6 font-heading"
-							style={{
-								lineHeight: 1.2,
-								letterSpacing: "-0.02em",
-							}}
-						>
+						<h3 className="text-2xl font-medium mb-6 font-heading leading-tight tracking-tight">
 							Eliminate administrative friction.
 						</h3>
-						<p className="body-text" style={{ lineHeight: 1.7 }}>
+						<p className="body-text-md">
 							Service businesses lose significant momentum to manual admin tasks
 							— chasing unpaid invoices, copying data into CRMs, and emailing
 							schedules. We construct hidden operational layers that automate

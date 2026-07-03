@@ -190,7 +190,7 @@ export function CapabilitiesEngine() {
 												</motion.span>
 											)}
 										</div>
-										<h3 className="text-base font-semibold mt-1 font-body text-[#181818]">
+										<h3 className="text-base font-semibold mt-1 font-body text-foreground">
 											{cat.title}
 										</h3>
 										<p className="text-xs text-muted-foreground mt-2 leading-relaxed">
@@ -206,7 +206,7 @@ export function CapabilitiesEngine() {
 				{/* Right Area: Dynamic Pipeline Map (60% width equivalent) */}
 				<div className="lg:col-span-7 grid grid-cols-1 gap-6">
 					{/* Top Panel: Animated Beam Integration Board */}
-					<div className="relative border border-black/[0.05] bg-white/40 rounded-xl p-6 overflow-hidden flex flex-col justify-between min-h-[300px]">
+					<div className="relative glass-card p-6 overflow-hidden flex flex-col justify-between min-h-[300px]">
 						{/* Grid background design */}
 						<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.01)_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
 
@@ -335,12 +335,12 @@ export function CapabilitiesEngine() {
 												animate={{ opacity: 1, x: 0 }}
 												exit={{ opacity: 0, x: -20 }}
 												transition={{ duration: 0.3, delay: i * 0.1 }}
-												className="flex items-center gap-2 p-2 rounded-lg border border-black/[0.04] bg-white shadow-sm"
+												className="flex items-center gap-2 p-2 rounded-lg border border-border-subtle bg-white shadow-sm"
 											>
-												<div className="p-1.5 rounded bg-black/[0.03] text-[#181818]">
+												<div className="p-1.5 rounded bg-black/[0.03] text-foreground">
 													<NodeIcon className="w-3.5 h-3.5" />
 												</div>
-												<span className="text-[10px] font-bold font-body text-[#181818] block truncate">
+												<span className="text-[10px] font-bold font-body text-foreground block truncate">
 													{node.label}
 												</span>
 											</motion.div>
@@ -350,7 +350,7 @@ export function CapabilitiesEngine() {
 							</div>
 						</div>
 
-						<div className="text-[10px] text-muted-foreground flex items-center gap-1.5 border-t border-black/[0.04] pt-4 mt-2">
+						<div className="text-[10px] text-muted-foreground flex items-center gap-1.5 border-t border-border-subtle pt-4 mt-2">
 							<Zap className="w-3.5 h-3.5 text-emerald-500" />
 							<span>
 								SVG path animation utilizing physical linear falloffs.
@@ -360,7 +360,7 @@ export function CapabilitiesEngine() {
 					</div>
 
 					{/* Bottom Panel: Mock Compiler / Browser Window */}
-					<div className="relative border border-black/[0.05] bg-black text-neutral-400 rounded-xl overflow-hidden font-mono text-xs flex flex-col justify-between min-h-[220px]">
+					<div className="relative border border-border-subtle bg-black text-neutral-400 rounded-xl overflow-hidden font-mono text-xs flex flex-col justify-between min-h-[220px]">
 						{/* Grid Beam effect: Continuous borders light path */}
 						<div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent animate-grid-beam" />
 

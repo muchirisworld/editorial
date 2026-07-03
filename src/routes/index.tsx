@@ -2,10 +2,11 @@ import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CustomEase } from "gsap/CustomEase";
 import { CompositionIndex } from "@/components/compositions/CompositionIndex";
 import { Sparkles, Cpu, Calendar, Lock, ArrowRight, ArrowUpRight } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, CustomEase);
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -66,11 +67,6 @@ const PROCESS_STEPS = [
 
 function Home() {
 	const mainRef = useRef<HTMLDivElement>(null);
-	const heroKickerRef = useRef<HTMLDivElement>(null);
-	const heroNameRef = useRef<HTMLHeadingElement>(null);
-	const heroSubRef = useRef<HTMLParagraphElement>(null);
-	const heroCtaRef = useRef<HTMLDivElement>(null);
-	const heroVisualRef = useRef<HTMLDivElement>(null);
 	const introRef = useRef<HTMLDivElement>(null);
 	const worksHeaderRef = useRef<HTMLDivElement>(null);
 	const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -79,53 +75,138 @@ function Home() {
 	const teaserRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
+		// Check if we already loaded in this session to skip loader animations
+		const hasLoadedSession = typeof window !== "undefined" && sessionStorage.getItem("hasLoadedPreloader") === "true";
+
 		const ctx = gsap.context(() => {
-			/* Hero kicker entrance */
-			if (heroKickerRef.current) {
-				gsap.from(heroKickerRef.current, {
-					y: 20,
-					opacity: 0,
-					duration: 1,
-					ease: "power3.out",
-					delay: 0.1,
-				});
-			}
-			/* Hero entrance */
-			if (heroNameRef.current) {
-				gsap.from(heroNameRef.current, {
-					y: 40,
-					opacity: 0,
-					duration: 1.2,
-					ease: "power3.out",
-					delay: 0.3,
-				});
-			}
-			if (heroSubRef.current) {
-				gsap.from(heroSubRef.current, {
-					y: 30,
-					opacity: 0,
-					duration: 1,
-					ease: "power3.out",
+			// Register CustomEase
+			CustomEase.create("hop", "M0,0 C0.05,0 0.1,0.1 0.15,0.3 C0.25,0.7 0.35,0.9 0.45,0.95 C0.55,0.98 0.7,1 1,1");
+
+			if (hasLoadedSession) {
+				// Instant reveal:
+				// Hide loader container
+				gsap.set(".loader-container", { display: "none" });
+				// Set all grid components to their final states immediately
+				gsap.set(".grid-line-v", { scaleY: 1 });
+				gsap.set(".grid-line-h", { scaleX: 1 });
+				gsap.set(".hero-grid-nav-item", { y: "0%" });
+				gsap.set(".hero-grid-middle-left, .hero-grid-middle-right", { opacity: 1 });
+				gsap.set(".hero-grid-headline-container .line h1", { y: "0%" });
+				gsap.set(".hero-grid-desc-container .line p", { y: "0%" });
+				gsap.set(".hero-grid-cta-wrapper", { opacity: 1, scale: 1 });
+			} else {
+				// Preloader Sequence Timeline
+				const tl = gsap.timeline({
 					delay: 0.5,
+					defaults: { ease: "hop", duration: 1.5 },
+					onComplete: () => {
+						if (typeof window !== "undefined") {
+							sessionStorage.setItem("hasLoadedPreloader", "true");
+						}
+						// Clean up loader container
+						gsap.set(".loader-container", { display: "none" });
+					}
 				});
-			}
-			if (heroCtaRef.current) {
-				gsap.from(heroCtaRef.current, {
-					y: 20,
-					opacity: 0,
-					duration: 1,
-					ease: "power3.out",
-					delay: 0.7,
+
+				// Step 1: The Digit Counter
+				// Target each count's digits. Animate them one by one.
+				const countContainers = document.querySelectorAll(".loader-count");
+				countContainers.forEach((container) => {
+					const digits = container.querySelectorAll(".loader-digit");
+					// Slide them in and out sequentially
+					digits.forEach((digit, digitIdx) => {
+						// Slide in from 100% to 0%
+						tl.to(digit, { y: "0%", duration: 0.4, ease: "hop" }, `count-${digitIdx}`);
+						
+						// If there is a previous digit, slide it out to -100%
+						if (digitIdx > 0) {
+							tl.to(digits[digitIdx - 1], { y: "-100%", duration: 0.4, ease: "hop" }, `count-${digitIdx}`);
+						}
+					});
 				});
-			}
-			if (heroVisualRef.current) {
-				gsap.from(heroVisualRef.current, {
-					y: 50,
+
+				// Add label for when counting is complete
+				tl.addLabel("count-out", "+=0.3");
+
+				// Wait a bit, then animate the final digits out of their masked containers
+				countContainers.forEach((container, containerIdx) => {
+					const digits = container.querySelectorAll(".loader-digit");
+					const lastDigit = digits[digits.length - 1];
+					tl.to(lastDigit, { 
+						y: "-100%", 
+						duration: 0.6, 
+						ease: "hop" 
+					}, `count-out+=${containerIdx * 0.08}`);
+				});
+
+				// Step 2: Dismissing the Loading State
+				tl.to(".loader-spinner-container", {
 					opacity: 0,
+					duration: 0.5,
+					ease: "power2.out"
+				}, "count-out");
+
+				// Step 3: Intro Logo Reveal (opposite horizontal sliding)
+				tl.to("#word-1 h1", { x: "0%", duration: 1.2, ease: "hop" });
+				tl.to("#word-2 h1", { x: "0%", duration: 1.2, ease: "hop" }, "<");
+
+				// Step 4: Divider Line Growth
+				tl.to(".loader-divider", { scaleY: 1, duration: 1.0, ease: "hop" }, "-=0.8");
+
+				// Step 5: Divider Fade
+				tl.to(".loader-divider", { opacity: 0, duration: 0.6, ease: "power2.out" }, "+=0.3");
+
+				// Step 6: Logo Dismissal (opposite vertical sliding)
+				tl.to("#word-1 h1", { y: "110%", duration: 1.0, ease: "hop" }, "<");
+				tl.to("#word-2 h1", { y: "-110%", duration: 1.0, ease: "hop" }, "<");
+
+				// Step 7: The Main Page Reveal (blocks slide up)
+				tl.to(".loader-block", {
+					clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
+					duration: 1.3,
+					ease: "hop",
+					stagger: 0.15
+				}, "+=0.2");
+
+				// Step 8: Scale grid lines in
+				tl.to(".grid-line-v", { scaleY: 1, duration: 1.2, ease: "power3.out", stagger: 0.1 }, "<");
+				tl.to(".grid-line-h", { scaleX: 1, duration: 1.2, ease: "power3.out", stagger: 0.1 }, "<");
+
+				// Step 9: Interface Cascading Reveal
+				tl.to(".hero-grid-nav-item", {
+					y: "0%",
+					duration: 1.0,
+					ease: "hop",
+					stagger: 0.08
+				}, "-=0.8");
+
+				tl.to(".hero-grid-middle-left, .hero-grid-middle-right", {
+					opacity: 1,
+					duration: 0.8,
+					ease: "power2.out"
+				}, "-=0.6");
+
+				tl.to(".hero-grid-headline-container .line h1", {
+					y: "0%",
 					duration: 1.2,
-					ease: "power3.out",
-					delay: 0.9,
-				});
+					ease: "hop",
+					stagger: 0.12
+				}, "-=0.6");
+
+				// Step 10: Call-To-Action Reveal
+				tl.to(".hero-grid-desc-container .line p", {
+					y: "0%",
+					duration: 1.2,
+					ease: "hop",
+					stagger: 0.1
+				}, "-=0.8");
+
+				tl.to(".hero-grid-cta-wrapper", {
+					opacity: 1,
+					scale: 1,
+					duration: 1.0,
+					ease: "hop"
+				}, "-=0.8");
 			}
 
 			/* Intro fade-in */
@@ -234,227 +315,151 @@ function Home() {
 
 	return (
 		<div ref={mainRef} className="relative z-10">
-			{/* ═══ Hero Section ═══ */}
-			<section className="relative pt-36 pb-24 flex flex-col items-center justify-center px-4 md:px-10 max-w-6xl mx-auto min-h-screen">
-				{/* Kicker (Social Proof) */}
-				<div
-					ref={heroKickerRef}
-					className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black/10 bg-white/60 text-xs font-semibold tracking-wide text-neutral-600 font-body shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
-				>
-					<span className="relative flex h-2 w-2">
-						<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-						<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-					</span>
-					184 design platforms & custom integrations shipped
+			{/* ═══ Preloader Overlay ═══ */}
+			<div className="loader-container">
+				<div className="loader-overlay">
+					<div className="loader-block" />
+					<div className="loader-block" />
 				</div>
-
-				{/* Main Headline (H1) */}
-				<h1
-					ref={heroNameRef}
-					className="text-center tracking-tight leading-[1.08] max-w-4xl font-heading font-semibold text-neutral-900 select-none"
-					style={{
-						fontSize: "clamp(36px, 6.5vw, 72px)",
-						letterSpacing: "-0.04em",
-					}}
-				>
-					Bespoke web platforms that win clients—and run on{" "}
-					<span className="font-serif italic font-normal text-emerald-600">
-						autopilot
-					</span>
-					.
-				</h1>
-
-				{/* Description */}
-				<p
-					ref={heroSubRef}
-					className="mt-6 text-sm md:text-base tracking-tight text-center max-w-2xl text-neutral-500 leading-relaxed font-body"
-				>
-					We design premium web interfaces integrated with Stripe, Cal.com, and CRM workflows to eliminate administrative overhead.
-				</p>
-
-				{/* CTAs */}
-				<div
-					ref={heroCtaRef}
-					className="mt-8 flex flex-wrap gap-4 justify-center items-center animate-fade-in-up"
-				>
-					<Link
-						to="/contact"
-						className="px-6 py-3.5 bg-black hover:opacity-85 text-white rounded-xl text-xs font-semibold tracking-wide font-body shadow-md transition-all cursor-pointer"
-					>
-						Start for free
-					</Link>
-					<a
-						href="#works"
-						className="px-6 py-3.5 border border-black/[0.08] hover:border-black/30 rounded-xl text-xs font-semibold tracking-wide font-body bg-transparent transition-colors cursor-pointer"
-					>
-						(Explore Case Studies) →
-					</a>
-				</div>
-
-				{/* Key Visual (Interactive Ecosystem Dashboard) */}
-				<div
-					ref={heroVisualRef}
-					className="mt-16 w-full max-w-5xl border border-black/[0.05] bg-white/40 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-sm flex flex-col justify-between"
-				>
-					{/* Visual header */}
-					<div className="flex justify-between items-center mb-8 pb-4 border-b border-black/[0.05]">
-						<div className="flex items-center gap-2">
-							<span className="relative flex h-2 w-2">
-								<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-								<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-							</span>
-							<span className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground font-body">
-								Live Pipeline Preview
-							</span>
+				<div className="loader-content">
+					<div className="loader-logo">
+						<div id="word-1" className="logo-word-wrapper">
+							<h1><span>THE</span></h1>
 						</div>
-						<span className="text-[10px] uppercase font-bold tracking-widest text-emerald-600 font-body">
-							Active Output
+						<div id="word-2" className="logo-word-wrapper">
+							<h1>COMPANY</h1>
+						</div>
+					</div>
+					<div className="loader-divider" />
+				</div>
+				<div className="loader-bottom">
+					<div className="loader-spinner-container">
+						<div className="loader-spinner animate-spin" />
+					</div>
+					<div className="loader-counter">
+						<div className="loader-count">
+							<div className="loader-digit"><h1>0</h1></div>
+							<div className="loader-digit"><h1>1</h1></div>
+							<div className="loader-digit"><h1>2</h1></div>
+						</div>
+						<div className="loader-count">
+							<div className="loader-digit"><h1>0</h1></div>
+							<div className="loader-digit"><h1>2</h1></div>
+							<div className="loader-digit"><h1>4</h1></div>
+						</div>
+						<div className="loader-count">
+							<div className="loader-digit"><h1>0</h1></div>
+							<div className="loader-digit"><h1>3</h1></div>
+							<div className="loader-digit"><h1>6</h1></div>
+						</div>
+						<div className="loader-count">
+							<div className="loader-digit"><h1>0</h1></div>
+							<div className="loader-digit"><h1>5</h1></div>
+							<div className="loader-digit"><h1>8</h1></div>
+						</div>
+						<div className="loader-count">
+							<div className="loader-digit"><h1>0</h1></div>
+							<div className="loader-digit"><h1>7</h1></div>
+							<div className="loader-digit"><h1>9</h1></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{/* ═══ Hero Section (Redesigned Grid Layout) ═══ */}
+			<section className="hero-grid-container">
+				{/* Dash Grid Lines */}
+				<div className="grid-line-v" style={{ left: "20%" }} />
+				<div className="grid-line-v" style={{ left: "40%" }} />
+				<div className="grid-line-v" style={{ left: "60%" }} />
+				<div className="grid-line-v" style={{ left: "80%" }} />
+				<div className="grid-line-h" style={{ top: "80px" }} />
+				<div className="grid-line-h" style={{ bottom: "280px" }} />
+
+				{/* Row 1: Header/Navigation */}
+				<header className="hero-grid-nav">
+					<div className="hero-grid-nav-item logo-item">
+						<Link to="/">THE COMPANY<span>✤</span></Link>
+					</div>
+					<div className="hero-grid-nav-item">
+						<Link to="/capabilities" className="nav-link font-semibold uppercase text-xs tracking-wider">(Capabilities)</Link>
+					</div>
+					<div className="hero-grid-nav-item">
+						<Link to="/work" className="nav-link font-semibold uppercase text-xs tracking-wider">(Works)</Link>
+					</div>
+					<div className="hero-grid-nav-item">
+						<Link to="/about" className="nav-link font-semibold uppercase text-xs tracking-wider">(Manifesto)</Link>
+					</div>
+					<div className="hero-grid-nav-item contact-item">
+						<Link to="/contact" className="nav-link font-semibold uppercase text-xs tracking-wider font-bold">(Contact)</Link>
+					</div>
+				</header>
+
+				{/* Row 2: Middle details */}
+				<div className="hero-grid-middle">
+					<div className="hero-grid-middle-left uppercase text-neutral-400 font-bold select-none">
+						DESIGN & ENGINEERING<br />SHIPPED ON AUTOPILOT
+					</div>
+					<div className="hero-grid-middle-right select-none uppercase font-bold text-neutral-700">
+						<span>(SCROLL DOWN)</span>
+						<span className="relative flex h-2 w-2">
+							<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+							<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
 						</span>
 					</div>
+				</div>
 
-					{/* Dashboard metrics */}
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-8">
-						<div className="p-6 border border-black/[0.04] bg-white/50 rounded-xl">
-							<span className="text-3xl font-semibold font-serif italic text-neutral-800 block mb-1">
-								15.4 hrs
-							</span>
-							<h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2 font-body">
-								Saved Weekly / Partner
-							</h4>
-							<p className="text-xs text-neutral-500 leading-relaxed font-body">
-								Automated proposals, checkout flows, and self-scheduling checkouts.
-							</p>
+				{/* Row 3: Bottom copy */}
+				<div className="hero-grid-bottom">
+					<div className="hero-grid-headline-container">
+						<div className="line">
+							<h1>Meet The</h1>
 						</div>
-
-						<div className="p-6 border border-black/[0.04] bg-white/50 rounded-xl">
-							<span className="text-3xl font-semibold font-serif italic text-emerald-600 block mb-1">
-								$24,850
-							</span>
-							<h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2 font-body">
-								Live Stripe Captured
-							</h4>
-							<p className="text-xs text-neutral-500 leading-relaxed font-body">
-								Deposits collected automatically upon scheduling approval.
-							</p>
-						</div>
-
-						<div className="p-6 border border-black/[0.04] bg-white/50 rounded-xl">
-							<span className="text-3xl font-semibold font-serif italic text-neutral-800 block mb-1">
-								Cal.com
-							</span>
-							<h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2 font-body">
-								Instant Booking Sync
-							</h4>
-							<p className="text-xs text-neutral-500 leading-relaxed font-body">
-								Zero email ping-pong. Leads qualify themselves before booking.
-							</p>
+						<div className="line">
+							<h1><span>Company</span>.</h1>
 						</div>
 					</div>
-
-					{/* Interactive Visual Pipeline Flow */}
-					<div className="relative flex flex-col md:flex-row justify-between items-center gap-4 py-6 px-6 border border-black/[0.04] bg-white/50 rounded-xl overflow-hidden">
-						{/* Grid backing */}
-						<div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.015)_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
-						
-						{/* Steps */}
-						<div className="flex items-center gap-3 relative z-10">
-							<div className="w-8 h-8 rounded-full border border-black/10 bg-white flex items-center justify-center text-xs font-bold font-body shadow-sm">
-								1
-							</div>
-							<div>
-								<span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider font-body">
-									Lead Fills Brief
-								</span>
-								<span className="text-xs font-semibold block text-neutral-700">
-									Bespoke Frontend
-								</span>
-							</div>
+					
+					<div className="hero-grid-desc-container">
+						<div className="line">
+							<p>
+								We design and build bespoke web platforms, empowering you to automate workflows, capture leads, and scale faster—<span className="highlight">eliminating administrative overhead</span>.
+							</p>
 						</div>
-
-						{/* Connector line */}
-						<div className="hidden md:block flex-1 h-1 bg-neutral-200 relative mx-4 rounded-full overflow-hidden">
-							<div className="animate-progress-pulse" />
-						</div>
-
-						<div className="flex items-center gap-3 relative z-10">
-							<div className="w-8 h-8 rounded-full border border-black/10 bg-white flex items-center justify-center text-xs font-bold font-body shadow-sm">
-								2
-							</div>
-							<div>
-								<span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider font-body">
-									Stripe Captured
-								</span>
-								<span className="text-xs font-semibold block text-neutral-700">
-									Deposit Verified
-								</span>
-							</div>
-						</div>
-
-						{/* Connector line */}
-						<div className="hidden md:block flex-1 h-1 bg-neutral-200 relative mx-4 rounded-full overflow-hidden">
-							<div className="animate-progress-pulse [animation-delay:1.25s]" />
-						</div>
-
-						<div className="flex items-center gap-3 relative z-10">
-							<div className="w-8 h-8 rounded-full border border-black/15 bg-black text-white flex items-center justify-center text-xs font-bold font-body shadow-md">
-								3
-							</div>
-							<div>
-								<span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider font-body">
-									Cal.com Hook
-								</span>
-								<span className="text-xs font-semibold block text-neutral-700">
-									Scoping Scheduled
-								</span>
-							</div>
+						<div className="hero-grid-cta-wrapper">
+							<Link
+								to="/contact"
+								className="inline-block px-6 py-3 bg-black hover:opacity-85 text-white rounded-full text-xs font-semibold tracking-wide font-body transition-all"
+							>
+								Start for free
+							</Link>
 						</div>
 					</div>
 				</div>
 			</section>
 
 			{/* ═══ Intro Section ═══ */}
-			<section className="section-padding py-20 border-t border-[rgba(0,0,0,0.06)] bg-white/20">
+			<section className="section-padding py-20 border-t border-border-subtle bg-white/20">
 				<div
 					ref={introRef}
 					className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16"
 				>
-					<p
-						className="body-text"
-						style={{ fontSize: "16px", lineHeight: 1.6 }}
-					>
+					<p className="body-text-lg">
 						We are a design-and-engineering studio helping independent
 						professionals, agencies, consultants, creatives, and small service
 						businesses turn their online presence into a real{" "}
-						<em
-							style={{
-								fontFamily: "var(--font-serif)",
-								fontStyle: "italic",
-							}}
-						>
+						<em className="serif-accent">
 							business pipeline
 						</em>
 						.
 					</p>
-					<p
-						className="body-text"
-						style={{ fontSize: "16px", lineHeight: 1.6 }}
-					>
+					<p className="body-text-lg">
 						Our philosophy merges the{" "}
-						<em
-							style={{
-								fontFamily: "var(--font-serif)",
-								fontStyle: "italic",
-							}}
-						>
+						<em className="serif-accent">
 							public-facing layer
 						</em>{" "}
 						that engages your audience, with the{" "}
-						<em
-							style={{
-								fontFamily: "var(--font-serif)",
-								fontStyle: "italic",
-							}}
-						>
+						<em className="serif-accent">
 							operational systems
 						</em>{" "}
 						that keep your business moving behind the scenes.
@@ -465,28 +470,20 @@ function Home() {
 			{/* ═══ Selected Works ═══ */}
 			<section
 				id="works"
-				className="section-padding py-24 border-t border-[rgba(0,0,0,0.06)]"
+				className="section-padding py-24 border-t border-border-subtle"
 			>
 				<div
 					ref={worksHeaderRef}
 					className="flex items-baseline justify-between mb-4"
 				>
 					<span className="label-text">Featured Builds</span>
-					<h2
-						className="section-heading"
-						style={{
-							fontSize: "clamp(32px, 4vw, 48px)",
-						}}
-					>
+					<h2 className="section-heading">
 						Case Studies
 					</h2>
 					<span className="label-text hidden md:inline">Selected Builds</span>
 				</div>
 
-				<div
-					className="w-full h-px mb-12"
-					style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-				/>
+				<div className="divider mb-12" />
 
 				<div className="flex flex-col gap-16">
 					{FEATURED_PROJECTS.map((project, i) => (
@@ -516,8 +513,7 @@ function Home() {
 											{project.tags.map((tag) => (
 												<span
 													key={tag}
-													className="text-[11px] font-medium bg-white/10 backdrop-blur-md text-white border border-white/15 px-3 py-1.5 rounded-full"
-													style={{ fontFamily: "var(--font-body)" }}
+													className="text-[11px] font-medium bg-white/10 backdrop-blur-md text-white border border-white/15 px-3 py-1.5 rounded-full font-body"
 												>
 													{tag}
 												</span>
@@ -529,13 +525,7 @@ function Home() {
 								{/* Card info */}
 								<div className="mt-4 flex items-start justify-between gap-4">
 									<div>
-										<h3
-											className="text-sm font-semibold"
-											style={{
-												fontFamily: "var(--font-body)",
-												color: "var(--color-text)",
-											}}
-										>
+										<h3 className="text-sm font-semibold font-body text-foreground">
 											{project.title}
 										</h3>
 										<p className="label-text mt-1">{project.description}</p>
@@ -550,8 +540,7 @@ function Home() {
 				<div className="flex justify-center mt-16">
 					<Link
 						to="/work"
-						className="text-sm font-medium hover:opacity-60 transition-opacity underline flex items-center gap-2"
-						style={{ fontFamily: "var(--font-body)" }}
+						className="text-sm font-medium hover:opacity-60 transition-opacity underline flex items-center gap-2 font-body"
 					>
 						(View All Works) →
 					</Link>
@@ -559,16 +548,13 @@ function Home() {
 			</section>
 
 			{/* ═══ Pipeline Process Map Section (New Visual Component) ═══ */}
-			<section className="section-padding py-24 border-t border-[rgba(0,0,0,0.06)] bg-white/20">
+			<section className="section-padding py-24 border-t border-border-subtle bg-white/20">
 				<div
 					ref={processTitleRef}
 					className="flex justify-between items-baseline mb-12"
 				>
 					<span className="label-text">Methodology</span>
-					<h2
-						className="section-heading"
-						style={{ fontSize: "clamp(32px, 4vw, 48px)" }}
-					>
+					<h2 className="section-heading">
 						Our Process
 					</h2>
 					<span className="label-text hidden md:inline">
@@ -586,23 +572,14 @@ function Home() {
 							className="process-card p-6 border border-black/[0.04] bg-white/45 rounded-xl backdrop-blur-sm relative z-10"
 						>
 							<div className="flex justify-between items-baseline mb-6">
-								<span
-									className="text-2xl font-semibold opacity-30 font-mono"
-									style={{
-										fontFamily: "var(--font-serif)",
-										fontStyle: "italic",
-									}}
-								>
+								<span className="text-2xl font-semibold opacity-30 serif-accent">
 									{step.number}
 								</span>
 								{idx < 3 && (
 									<div className="process-line hidden md:block absolute top-[44px] left-[85%] w-[40%] h-px bg-black/[0.08]" />
 								)}
 							</div>
-							<h3
-								className="text-sm font-semibold mb-3"
-								style={{ fontFamily: "var(--font-body)" }}
-							>
+							<h3 className="text-sm font-semibold mb-3 font-body">
 								{step.title}
 							</h3>
 							<p className="label-text text-xs leading-relaxed">{step.desc}</p>
@@ -612,14 +589,11 @@ function Home() {
 			</section>
 
 			{/* ═══ Capabilities Teaser Section ═══ */}
-			<section className="section-padding py-24 border-t border-[rgba(0,0,0,0.06)] bg-white/10">
+			<section className="section-padding py-24 border-t border-border-subtle bg-white/10">
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
 					<div>
 						<span className="label-text">Our Strategy</span>
-						<h2
-							className="text-2xl md:text-3xl font-medium mt-2 mb-6"
-							style={{ fontFamily: "var(--font-heading)" }}
-						>
+						<h2 className="text-2xl md:text-3xl font-medium mt-2 mb-6 font-heading">
 							Bespoke frontends & robust workflow systems.
 						</h2>
 						<p className="body-text mb-6">
@@ -629,37 +603,22 @@ function Home() {
 						</p>
 						<Link
 							to="/capabilities"
-							className="text-sm font-medium hover:opacity-60 transition-opacity underline"
-							style={{ fontFamily: "var(--font-body)" }}
+							className="text-sm font-medium hover:opacity-60 transition-opacity underline font-body"
 						>
 							(Explore Capabilities) →
 						</Link>
 					</div>
 
 					<div className="p-8 border border-black/[0.05] rounded-xl bg-white/20 backdrop-blur-sm">
-						<span
-							style={{
-								fontFamily: "var(--font-serif)",
-								fontStyle: "italic",
-								fontSize: "64px",
-								lineHeight: 1,
-								color: "rgba(0,0,0,0.15)",
-							}}
-						>
+						<span className="serif-accent text-6xl leading-none text-black/15">
 							“
 						</span>
-						<p
-							className="body-text italic -mt-6 mb-4"
-							style={{ fontFamily: "var(--font-body)" }}
-						>
+						<p className="body-text italic -mt-6 mb-4 font-body">
 							The Company didn't just rebuild our public site — they automated
 							our entire booking and proposal pipeline. We save hours of admin
 							work every single week.
 						</p>
-						<span
-							className="label-text block font-semibold"
-							style={{ color: "var(--color-text)" }}
-						>
+						<span className="label-text block font-semibold text-foreground">
 							Almabase Partner
 						</span>
 					</div>
@@ -669,43 +628,27 @@ function Home() {
 			{/* ═══ Manifesto Teaser Section ═══ */}
 			<section
 				id="teaser-manifesto"
-				className="section-padding py-24 border-t border-[rgba(0,0,0,0.06)] bg-white/20"
+				className="section-padding py-24 border-t border-border-subtle bg-white/20"
 			>
 				<div ref={teaserRef} className="max-w-3xl mx-auto text-center">
-					<p
-						className="mb-8"
-						style={{
-							fontFamily: "var(--font-serif)",
-							fontStyle: "italic",
-							fontSize: "clamp(48px, 8vw, 96px)",
-							letterSpacing: "-0.05em",
-							lineHeight: 0.9,
-							WebkitTextStrokeWidth: "1px",
-							WebkitTextStrokeColor: "rgb(194,194,194)",
-							color: "transparent",
-						}}
-					>
+					<p className="mb-8 stroke-heading stroke-heading-sm text-stroke select-none">
 						Manifesto
 					</p>
-					<p
-						className="body-text mb-8 text-center"
-						style={{ fontSize: "16px", lineHeight: 1.8 }}
-					>
+					<p className="body-text-lg text-center mb-8 leading-relaxed">
 						We believe that a website should be more than an online brochure. It
 						should be the core engine of your business pipeline. We design and
 						engineer premium visual surfaces backed by automation.
 					</p>
 					<Link
 						to="/about"
-						className="text-sm font-medium hover:opacity-60 transition-opacity underline"
-						style={{ fontFamily: "var(--font-body)" }}
+						className="text-sm font-medium hover:opacity-60 transition-opacity underline font-body"
 					>
 						(Read Our Manifesto) →
 					</Link>
 				</div>
 			</section>
 
-			<div className="bg-white/20 border-y border-[rgba(0,0,0,0.06)]">
+			<div className="bg-white/20 border-y border-border-subtle">
 				<CompositionIndex />
 			</div>
 		</div>

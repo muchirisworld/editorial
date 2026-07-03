@@ -164,20 +164,9 @@ function CapabilitiesPage() {
 			<header className="mb-20">
 				<h1
 					ref={titleRef}
-					className="leading-none mb-6 font-heading font-semibold"
-					style={{
-						fontSize: "clamp(36px, 8vw, 76px)",
-						letterSpacing: "-0.05em",
-					}}
+					className="leading-none mb-6 page-heading"
 				>
-					<span
-						style={{
-							fontFamily: "var(--font-serif)",
-							fontStyle: "italic",
-							fontWeight: 400,
-							letterSpacing: "-0.03em",
-						}}
-					>
+					<span className="serif-accent">
 						Capabilities
 					</span>
 				</h1>
@@ -185,29 +174,20 @@ function CapabilitiesPage() {
 					ref={descRef}
 					className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl"
 				>
-					<p
-						className="body-text"
-						style={{ fontSize: "16px", lineHeight: 1.6 }}
-					>
+					<p className="body-text-lg">
 						At The Company, we divide our practice into two essential layers:
 						the public surface that speaks to your clients, and the operational
 						core that speaks to your bottom line.
 					</p>
-					<p
-						className="body-text"
-						style={{ fontSize: "16px", lineHeight: 1.6 }}
-					>
+					<p className="body-text-lg">
 						By designing both in lockstep, we transform simple portfolios and
-						landing pages into automated engines that capture, qualify, and
+						landing pages into automated engines that qualify, qualify, and
 						close business.
 					</p>
 				</div>
 			</header>
 
-			<div
-				className="w-full h-px mb-16"
-				style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-			/>
+			<div className="divider mb-16" />
 
 			{/* Interactive System Architecture Visualizer (Composed capabilities block) */}
 			<section className="mb-24">
@@ -224,9 +204,9 @@ function CapabilitiesPage() {
 						ref={(el) => {
 							metricRefs.current[0] = el;
 						}}
-						className="p-8 border border-black/[0.05] rounded-xl bg-white/20"
+						className="p-8 glass-card"
 					>
-						<span className="block font-medium mb-2 font-serif italic text-4xl md:text-5xl text-[#181818]">
+						<span className="block font-medium mb-2 serif-accent text-4xl md:text-5xl text-foreground">
 							+15 hrs
 						</span>
 						<h3 className="text-sm font-semibold mb-2 font-body">
@@ -241,9 +221,9 @@ function CapabilitiesPage() {
 						ref={(el) => {
 							metricRefs.current[1] = el;
 						}}
-						className="p-8 border border-black/[0.05] rounded-xl bg-white/20"
+						className="p-8 glass-card"
 					>
-						<span className="block font-medium mb-2 font-serif italic text-4xl md:text-5xl text-[#181818]">
+						<span className="block font-medium mb-2 serif-accent text-4xl md:text-5xl text-foreground">
 							+35%
 						</span>
 						<h3 className="text-sm font-semibold mb-2 font-body">
@@ -259,9 +239,9 @@ function CapabilitiesPage() {
 						ref={(el) => {
 							metricRefs.current[2] = el;
 						}}
-						className="p-8 border border-black/[0.05] rounded-xl bg-white/20"
+						className="p-8 glass-card"
 					>
-						<span className="block font-medium mb-2 font-serif italic text-4xl md:text-5xl text-[#181818]">
+						<span className="block font-medium mb-2 serif-accent text-4xl md:text-5xl text-foreground">
 							100%
 						</span>
 						<h3 className="text-sm font-semibold mb-2 font-body">
@@ -275,10 +255,7 @@ function CapabilitiesPage() {
 				</div>
 			</section>
 
-			<div
-				className="w-full h-px mb-20"
-				style={{ backgroundColor: "rgba(0,0,0,0.1)" }}
-			/>
+			<div className="divider mb-20" />
 
 			{/* Detailed Capabilities Grid */}
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
@@ -290,7 +267,7 @@ function CapabilitiesPage() {
 					className="flex flex-col"
 				>
 					<h2 className="text-2xl font-medium mb-6 flex items-center gap-2 font-heading">
-						<span className="font-serif italic text-3xl">01</span>
+						<span className="serif-accent text-3xl">01</span>
 						The Public Layer
 					</h2>
 					<p className="label-text mb-8 max-w-md">
@@ -305,22 +282,20 @@ function CapabilitiesPage() {
 							return (
 								<div
 									key={index}
-									className="border border-black/[0.05] rounded-xl bg-white/10 overflow-hidden transition-all duration-300"
+									className="border border-border-subtle bg-white/10 rounded-xl overflow-hidden transition-all duration-300"
 								>
 									<button
 										onClick={() => setActivePublicIndex(isOpen ? null : index)}
 										className="w-full text-left p-6 flex justify-between items-center bg-transparent border-none outline-none cursor-pointer"
 										type="button"
 									>
-										<span className="font-medium text-base text-[#181818] font-body">
+										<span className="font-medium text-base text-foreground font-body">
 											{service.title}
 										</span>
 										<span
-											className="font-mono text-lg transition-transform duration-300"
-											style={{
-												transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-												opacity: 0.5,
-											}}
+											className={`font-mono text-lg transition-transform duration-300 opacity-50 ${
+												isOpen ? "rotate-45" : "rotate-0"
+											}`}
 										>
 											+
 										</span>
@@ -328,10 +303,7 @@ function CapabilitiesPage() {
 
 									{isOpen && (
 										<div className="px-6 pb-6 pt-2 border-t border-black/[0.02]">
-											<p
-												className="body-text mb-4"
-												style={{ fontSize: "14px" }}
-											>
+											<p className="body-text mb-4">
 												{service.description}
 											</p>
 											<div className="flex flex-wrap gap-2 mt-4">
@@ -360,7 +332,7 @@ function CapabilitiesPage() {
 					className="flex flex-col"
 				>
 					<h2 className="text-2xl font-medium mb-6 flex items-center gap-2 font-heading">
-						<span className="font-serif italic text-3xl">02</span>
+						<span className="serif-accent text-3xl">02</span>
 						The Operational Layer
 					</h2>
 					<p className="label-text mb-8 max-w-md">
@@ -375,7 +347,7 @@ function CapabilitiesPage() {
 							return (
 								<div
 									key={index}
-									className="border border-black/[0.05] rounded-xl bg-white/10 overflow-hidden transition-all duration-300"
+									className="border border-border-subtle bg-white/10 rounded-xl overflow-hidden transition-all duration-300"
 								>
 									<button
 										onClick={() =>
@@ -384,15 +356,13 @@ function CapabilitiesPage() {
 										className="w-full text-left p-6 flex justify-between items-center bg-transparent border-none outline-none cursor-pointer"
 										type="button"
 									>
-										<span className="font-medium text-base text-[#181818] font-body">
+										<span className="font-medium text-base text-foreground font-body">
 											{service.title}
 										</span>
 										<span
-											className="font-mono text-lg transition-transform duration-300"
-											style={{
-												transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-												opacity: 0.5,
-											}}
+											className={`font-mono text-lg transition-transform duration-300 opacity-50 ${
+												isOpen ? "rotate-45" : "rotate-0"
+											}`}
 										>
 											+
 										</span>
@@ -400,10 +370,7 @@ function CapabilitiesPage() {
 
 									{isOpen && (
 										<div className="px-6 pb-6 pt-2 border-t border-black/[0.02]">
-											<p
-												className="body-text mb-4"
-												style={{ fontSize: "14px" }}
-											>
+											<p className="body-text mb-4">
 												{service.description}
 											</p>
 											<div className="flex flex-wrap gap-2 mt-4">
