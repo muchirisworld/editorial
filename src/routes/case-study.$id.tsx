@@ -33,15 +33,15 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
 		company: "Almabase",
 		role: "Design & Engineering Partner",
 		duration: "2024",
-		description: "AI email builder & automated campaign pipeline",
+		description: "Automated email builder & campaign pipeline",
 		heroImage:
 			"https://framerusercontent.com/images/aHaWQYLedKAgFgBVDIsYTikxfWQ.png",
 		overview:
-			"Email Emily is an AI-powered email builder designed for advancement professionals in higher education. The Company collaborated with Almabase to design and engineer the interface, streamlining the campaign creation process by leveraging AI to generate, edit, and optimize email campaigns for alumni engagement and fundraising.",
+			"Email Emily is an automated campaign builder designed for advancement professionals in higher education. The Company collaborated with Almabase to design and engineer the interface, streamlining the campaign creation process by leveraging structured layout grids to generate, edit, and optimize email campaigns for alumni engagement and fundraising.",
 		challenge:
 			"Advancement professionals spend significant time crafting personalized emails for alumni engagement. The existing tools were either too complex for non-technical users or too simplistic to produce professional-quality communications.",
 		solution:
-			"We designed and built an intuitive AI-powered interface that guides users through the email creation process. The system learns from successful past campaigns and suggests content, layouts, and send times optimized for engagement.",
+			"We designed and built an intuitive component-based interface that guides users through the email creation process. The system uses successful past campaigns to suggest high-performing layouts and send times optimized for engagement.",
 		sections: [
 			{
 				title: "Research & Discovery",
@@ -54,9 +54,9 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
 					"Built a comprehensive component library that ensures brand consistency across all generated emails while allowing modular customization.",
 			},
 			{
-				title: "AI-Powered Editor",
+				title: "Modular Campaign Editor",
 				content:
-					"Designed and engineered a conversational AI interface that helps users refine their messaging, suggest subject lines, and optimize content for their audience.",
+					"Designed and engineered a modular content composer interface that helps users refine their messaging, structure layout variants, and optimize content layouts for their audience.",
 			},
 		],
 	},

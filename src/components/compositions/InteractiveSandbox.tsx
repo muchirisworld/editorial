@@ -40,7 +40,7 @@ const PROJECTS_DATA: SandboxProject[] = [
 		company: "Almabase",
 		metrics: "+140% Conversions",
 		description:
-			"AI-powered email campaign pipeline. We designed a modular, block-based composition editor with live compile state metrics.",
+			"Automated email campaign pipeline. We designed a modular, block-based composition editor with live compile state metrics.",
 		artifacts: [
 			{
 				id: "emily-sketch",

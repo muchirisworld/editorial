@@ -328,7 +328,7 @@ function AboutPage() {
 							user journeys. We build our public React components in tight
 							coordination with databases, calendars, and stripe webhook
 							triggers, ensuring every step of the client interaction is
-							seamless and cohesive.
+							cohesive and error-free.
 						</p>
 					</div>
 

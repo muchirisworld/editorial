@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CompositionIndex } from "@/components/compositions/CompositionIndex";
+import { Sparkles, Cpu, Calendar, Lock, ArrowRight, ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,8 +66,11 @@ const PROCESS_STEPS = [
 
 function Home() {
 	const mainRef = useRef<HTMLDivElement>(null);
+	const heroKickerRef = useRef<HTMLDivElement>(null);
 	const heroNameRef = useRef<HTMLHeadingElement>(null);
 	const heroSubRef = useRef<HTMLParagraphElement>(null);
+	const heroCtaRef = useRef<HTMLDivElement>(null);
+	const heroVisualRef = useRef<HTMLDivElement>(null);
 	const introRef = useRef<HTMLDivElement>(null);
 	const worksHeaderRef = useRef<HTMLDivElement>(null);
 	const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -76,14 +80,24 @@ function Home() {
 
 	useEffect(() => {
 		const ctx = gsap.context(() => {
+			/* Hero kicker entrance */
+			if (heroKickerRef.current) {
+				gsap.from(heroKickerRef.current, {
+					y: 20,
+					opacity: 0,
+					duration: 1,
+					ease: "power3.out",
+					delay: 0.1,
+				});
+			}
 			/* Hero entrance */
 			if (heroNameRef.current) {
 				gsap.from(heroNameRef.current, {
-					y: 60,
+					y: 40,
 					opacity: 0,
 					duration: 1.2,
 					ease: "power3.out",
-					delay: 0.2,
+					delay: 0.3,
 				});
 			}
 			if (heroSubRef.current) {
@@ -93,6 +107,24 @@ function Home() {
 					duration: 1,
 					ease: "power3.out",
 					delay: 0.5,
+				});
+			}
+			if (heroCtaRef.current) {
+				gsap.from(heroCtaRef.current, {
+					y: 20,
+					opacity: 0,
+					duration: 1,
+					ease: "power3.out",
+					delay: 0.7,
+				});
+			}
+			if (heroVisualRef.current) {
+				gsap.from(heroVisualRef.current, {
+					y: 50,
+					opacity: 0,
+					duration: 1.2,
+					ease: "power3.out",
+					delay: 0.9,
 				});
 			}
 
@@ -203,46 +235,181 @@ function Home() {
 	return (
 		<div ref={mainRef} className="relative z-10">
 			{/* ═══ Hero Section ═══ */}
-			<section className="relative min-h-screen flex flex-col items-center justify-center px-4">
+			<section className="relative pt-36 pb-24 flex flex-col items-center justify-center px-4 md:px-10 max-w-6xl mx-auto min-h-screen">
+				{/* Kicker (Social Proof) */}
+				<div
+					ref={heroKickerRef}
+					className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black/10 bg-white/60 text-xs font-semibold tracking-wide text-neutral-600 font-body shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
+				>
+					<span className="relative flex h-2 w-2">
+						<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+						<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+					</span>
+					184 design platforms & custom integrations shipped
+				</div>
+
+				{/* Main Headline (H1) */}
 				<h1
 					ref={heroNameRef}
-					className="text-center leading-none select-none"
+					className="text-center tracking-tight leading-[1.08] max-w-4xl font-heading font-semibold text-neutral-900 select-none"
 					style={{
-						fontSize: "clamp(48px, 10vw, 123px)",
-						letterSpacing: "-0.08em",
+						fontSize: "clamp(36px, 6.5vw, 72px)",
+						letterSpacing: "-0.04em",
 					}}
 				>
-					<span
-						style={{
-							fontFamily: "var(--font-serif)",
-							fontStyle: "italic",
-							fontWeight: 400,
-							letterSpacing: "-0.03em",
-						}}
-					>
-						The
+					Bespoke web platforms that win clients—and run on{" "}
+					<span className="font-serif italic font-normal text-emerald-600">
+						autopilot
 					</span>
-					<span
-						style={{
-							fontFamily: "var(--font-heading)",
-							fontWeight: 600,
-						}}
-					>
-						Company.
-					</span>
+					.
 				</h1>
+
+				{/* Description */}
 				<p
 					ref={heroSubRef}
-					className="mt-6 text-sm tracking-tight text-center max-w-lg"
-					style={{
-						fontFamily: "var(--font-body)",
-						color: "rgb(120,120,120)",
-						lineHeight: 1.4,
-					}}
+					className="mt-6 text-sm md:text-base tracking-tight text-center max-w-2xl text-neutral-500 leading-relaxed font-body"
 				>
-					Design and engineering for service businesses that need more than a
-					website.
+					We design premium web interfaces integrated with Stripe, Cal.com, and CRM workflows to eliminate administrative overhead.
 				</p>
+
+				{/* CTAs */}
+				<div
+					ref={heroCtaRef}
+					className="mt-8 flex flex-wrap gap-4 justify-center items-center animate-fade-in-up"
+				>
+					<Link
+						to="/contact"
+						className="px-6 py-3.5 bg-black hover:opacity-85 text-white rounded-xl text-xs font-semibold tracking-wide font-body shadow-md transition-all cursor-pointer"
+					>
+						Start for free
+					</Link>
+					<a
+						href="#works"
+						className="px-6 py-3.5 border border-black/[0.08] hover:border-black/30 rounded-xl text-xs font-semibold tracking-wide font-body bg-transparent transition-colors cursor-pointer"
+					>
+						(Explore Case Studies) →
+					</a>
+				</div>
+
+				{/* Key Visual (Interactive Ecosystem Dashboard) */}
+				<div
+					ref={heroVisualRef}
+					className="mt-16 w-full max-w-5xl border border-black/[0.05] bg-white/40 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-sm flex flex-col justify-between"
+				>
+					{/* Visual header */}
+					<div className="flex justify-between items-center mb-8 pb-4 border-b border-black/[0.05]">
+						<div className="flex items-center gap-2">
+							<span className="relative flex h-2 w-2">
+								<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+								<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+							</span>
+							<span className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground font-body">
+								Live Pipeline Preview
+							</span>
+						</div>
+						<span className="text-[10px] uppercase font-bold tracking-widest text-emerald-600 font-body">
+							Active Output
+						</span>
+					</div>
+
+					{/* Dashboard metrics */}
+					<div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-8">
+						<div className="p-6 border border-black/[0.04] bg-white/50 rounded-xl">
+							<span className="text-3xl font-semibold font-serif italic text-neutral-800 block mb-1">
+								15.4 hrs
+							</span>
+							<h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2 font-body">
+								Saved Weekly / Partner
+							</h4>
+							<p className="text-xs text-neutral-500 leading-relaxed font-body">
+								Automated proposals, checkout flows, and self-scheduling checkouts.
+							</p>
+						</div>
+
+						<div className="p-6 border border-black/[0.04] bg-white/50 rounded-xl">
+							<span className="text-3xl font-semibold font-serif italic text-emerald-600 block mb-1">
+								$24,850
+							</span>
+							<h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2 font-body">
+								Live Stripe Captured
+							</h4>
+							<p className="text-xs text-neutral-500 leading-relaxed font-body">
+								Deposits collected automatically upon scheduling approval.
+							</p>
+						</div>
+
+						<div className="p-6 border border-black/[0.04] bg-white/50 rounded-xl">
+							<span className="text-3xl font-semibold font-serif italic text-neutral-800 block mb-1">
+								Cal.com
+							</span>
+							<h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2 font-body">
+								Instant Booking Sync
+							</h4>
+							<p className="text-xs text-neutral-500 leading-relaxed font-body">
+								Zero email ping-pong. Leads qualify themselves before booking.
+							</p>
+						</div>
+					</div>
+
+					{/* Interactive Visual Pipeline Flow */}
+					<div className="relative flex flex-col md:flex-row justify-between items-center gap-4 py-6 px-6 border border-black/[0.04] bg-white/50 rounded-xl overflow-hidden">
+						{/* Grid backing */}
+						<div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.015)_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
+						
+						{/* Steps */}
+						<div className="flex items-center gap-3 relative z-10">
+							<div className="w-8 h-8 rounded-full border border-black/10 bg-white flex items-center justify-center text-xs font-bold font-body shadow-sm">
+								1
+							</div>
+							<div>
+								<span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider font-body">
+									Lead Fills Brief
+								</span>
+								<span className="text-xs font-semibold block text-neutral-700">
+									Bespoke Frontend
+								</span>
+							</div>
+						</div>
+
+						{/* Connector line */}
+						<div className="hidden md:block flex-1 h-1 bg-neutral-200 relative mx-4 rounded-full overflow-hidden">
+							<div className="animate-progress-pulse" />
+						</div>
+
+						<div className="flex items-center gap-3 relative z-10">
+							<div className="w-8 h-8 rounded-full border border-black/10 bg-white flex items-center justify-center text-xs font-bold font-body shadow-sm">
+								2
+							</div>
+							<div>
+								<span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider font-body">
+									Stripe Captured
+								</span>
+								<span className="text-xs font-semibold block text-neutral-700">
+									Deposit Verified
+								</span>
+							</div>
+						</div>
+
+						{/* Connector line */}
+						<div className="hidden md:block flex-1 h-1 bg-neutral-200 relative mx-4 rounded-full overflow-hidden">
+							<div className="animate-progress-pulse [animation-delay:1.25s]" />
+						</div>
+
+						<div className="flex items-center gap-3 relative z-10">
+							<div className="w-8 h-8 rounded-full border border-black/15 bg-black text-white flex items-center justify-center text-xs font-bold font-body shadow-md">
+								3
+							</div>
+							<div>
+								<span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider font-body">
+									Cal.com Hook
+								</span>
+								<span className="text-xs font-semibold block text-neutral-700">
+									Scoping Scheduled
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
 			</section>
 
 			{/* ═══ Intro Section ═══ */}
